@@ -171,52 +171,42 @@ main[data-cue]+div{display:none}
 .growth-lab button.tour-listen{background:#e7e6ff;color:#39318b}
 @media(max-width:700px){.growth-lab .view-tools{flex-wrap:wrap}.tour-grid{gap:3px;padding:3px 3px 46px}.tour-grid strong{font-size:11px;padding:6px 1px}}
 </style><style>
-/* The root and comparison views use the same control hierarchy as Classic Lab. */
+/* Shared lab navigation and independent experiment controls. */
+header:has(.root-entry) .root-entry{font:600 12px/1.3 system-ui;color:#334155;border:0;background:transparent;padding:7px 10px}
+header:has(.root-entry) .root-entry:hover{background:#e2e8f0}
+header:has(.root-entry) .root-entry[aria-pressed=true]{color:white;background:#0f172a;box-shadow:0 1px 3px #0f172a22}
 .growth-workspace{display:flex;width:100%;height:100%;min-width:0;background:#f0f5f6}
 .growth-workspace .growth-lab{flex:1;min-width:0;padding-inline:clamp(8px,1vw,18px)}
 .growth-workspace .growth-tools{gap:6px}
-.growth-workspace .growth-tools button{padding-inline:9px;font-size:12px}
-.growth-lab button.setup-bar{width:100%;display:flex;text-align:left;border-radius:0;border:0;background:white;min-height:50px;padding:9px 12px;gap:10px}
-.growth-lab button.setup-bar[aria-pressed=true]{background:#edf9f5;color:#075e52}
-.growth-lab .comparison-panel:nth-child(2) button.setup-bar[aria-pressed=true]{background:#edf4ff;color:#254e86}
-.growth-lab button.setup-bar:hover{box-shadow:inset 0 0 0 2px #8ebfba}
-.growth-lab .setup-bar .setup-label{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center;min-width:0}
-.setup-label strong{font-size:13px;font-weight:700}
-.setup-label span{color:#42546a;font-size:12px;font-weight:500}
-.setup-label span:before{content:"· ";margin-right:3px}
-.setup-bar svg{width:15px;height:15px;flex:none;opacity:.72}
-.growth-lab .comparison-panel.is-target{border-color:#359984;box-shadow:0 0 0 1px #359984}
-.growth-lab .comparison-panel.is-target:nth-child(2){border-color:#527eb7;box-shadow:0 0 0 1px #527eb7}
-.experiment-controls{height:100%;flex:none;width:clamp(300px,28vw,384px);padding:16px;border-left:1px solid #e2e8f0;background:white;overflow:auto;font:12px/1.38 system-ui;color:#1e293b}
-.experiment-controls button{border:1px solid #e2e8f0;color:#1e293b;background:#f8fafc;border-radius:8px;cursor:pointer;padding:8px 10px;font:600 12px/1.32 system-ui}
-.experiment-controls button:hover{border-color:#94a3b8;background:white}
-.experiment-controls button:focus-visible{outline:3px solid #0891b2;outline-offset:1px}
-.experiment-controls button[aria-pressed=true]{color:white;background:#0f172a;border-color:#0f172a;box-shadow:0 1px 2px #0f172a13}
-.experiment-targets,.organ-buttons,.light-buttons,.condition-items{display:grid;gap:6px}
-.experiment-targets,.organ-buttons{grid-template-columns:1fr 1fr}
-.experiment-controls .target-A[aria-pressed=true]{background:#09705f;border-color:#09705f}
-.experiment-controls .target-B[aria-pressed=true]{background:#3b639c;border-color:#3b639c}
-.experiment-choice{display:grid;gap:8px;margin-bottom:16px}
-.experiment-controls .organ-button[aria-pressed=true]{border-color:#f6be54;background:#fff4d9;color:#804104}
-.experiment-controls h2{font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
-.light-controls{padding:12px;background:#fffbeb;border-radius:12px;border:1px solid #fde68a;color:#451a03}
-.light-buttons{margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.experiment-controls .light-option{font-size:11px;padding:7px 4px;border-color:#fde68a;background:white}
-.experiment-controls .light-option:hover{background:#fff7df;border-color:#f59e0b}
-.experiment-controls .light-option[aria-pressed=true]{background:#f59e0b;border-color:#d97706;color:#422006}
-.experiment-title{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.experiment-controls .reset-condition{display:flex;align-items:center;gap:4px;border:none;background:transparent;color:#475569;font-size:11px;padding:5px 3px}
-.experiment-controls .reset-condition:hover{color:#0f172a;background:#f1f5f9}
-.condition-group{margin-top:11px}
-.condition-group h3{font-size:11px;font-weight:600;color:#64748b;margin:0 0 6px}
-.experiment-controls .condition-option{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:6px;min-height:38px}
-.condition-option small{font-size:10px;padding:2px 7px;border-radius:20px;background:#e9eef4;color:#475569;flex:none}
-.condition-option[aria-pressed=true] small{background:#493622;color:#fde68a}
-.condition-hint{border-top:1px solid #e2e8f0;margin:16px 0 0;padding-top:12px;color:#52637b;line-height:1.5}
-@media(min-width:961px) and (max-width:1250px){
- .growth-workspace .growth-tools button{padding-inline:7px;font-size:11px}
+.growth-workspace .growth-tools button{padding-inline:8px;font-size:12px}
+.growth-workspace .comparison-grid:has(.trial-selectors){flex-basis:470px}
+.growth-lab .comparison-panel{--accent:#096354}
+.growth-lab .comparison-panel:nth-child(2){--accent:#376297}
+.growth-lab .comparison-panel.is-target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.trial-selectors{display:grid;grid-template-columns:1fr;gap:6px;min-width:0;padding:8px}
+.trial-heading,.trial-organ,.trial-light,.trial-tabs{display:flex;align-items:center;gap:5px}
+.trial-heading b{background:var(--accent);color:white;font-size:14px;text-align:center;border-radius:7px;width:30px;line-height:30px}
+.trial-organ{flex:1}
+.trial-selectors select,.trial-selectors button,.trial-tabs button{border-radius:7px;background:white;border:1px solid #d5dee5;color:#1e3446;font:600 12px/1.25 system-ui;cursor:pointer;min-height:30px;padding:5px 7px}
+.trial-selectors select{width:100%;min-width:0;font-size:13px;background:#f8fafc;text-overflow:ellipsis;min-height:34px}
+.trial-organ button,.trial-light button,.trial-tabs button{flex:1}
+.trial-organ button[aria-pressed=true],.trial-heading button.trial-edit[aria-pressed=true],.trial-tabs button[aria-pressed=true]{background:var(--accent,#096354);color:white;border-color:var(--accent,#096354)}
+.trial-heading .trial-edit{margin-left:6px;min-width:21%}
+.trial-tabs button:nth-child(2){--accent:#376297}
+.trial-light button{font-size:11px;padding-inline:2px}
+.trial-light button[aria-pressed=true]{background:#fff2cd;border-color:#e9ad3a;color:#834000}
+#growth-controls{display:flex;flex-direction:column;height:100%;width:clamp(308px,28vw,384px);flex:none;background:white}
+#growth-controls aside{flex:1;min-height:0;height:auto}
+#growth-controls aside>*{flex:none}
+.trial-tabs{padding:12px 14px 0;border-left:1px solid #e2e8f0}
+.trial-tabs button{min-height:34px}
+.other-trials button{display:block;margin-top:6px;width:100%;padding:8px 10px;text-align:left;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font:600 12px/1.35 system-ui}
+.other-trials button[aria-pressed=true]{background:#0f172a;color:#fff}
+.root-analogy{font:12px/1.4 system-ui;color:#475569}
+@media(max-width:1250px){
+ .growth-workspace .growth-tools button{padding-inline:6px;font-size:11px}
  .growth-workspace .comparison-grid{gap:9px}
- .growth-workspace .comparison-result{padding:10px;min-height:108px}
+ .growth-workspace .comparison-result{padding:9px;min-height:104px}
  .growth-workspace .comparison-result p{font-size:13px}
  .growth-workspace .comparison-result h3{font-size:15px}
 }
@@ -224,65 +214,50 @@ main[data-cue]+div{display:none}
  .growth-workspace{flex-direction:column;overflow:auto}
  .growth-workspace .growth-lab{min-height:0;flex:1 0 auto;height:auto;overflow:visible;gap:6px;padding:7px}
  .growth-workspace .comparison-grid{flex:1 0 360px;grid-template-rows:minmax(0,1fr)}
- .growth-workspace .experiment-controls{height:auto;overflow:visible;width:100%;padding:12px;border-top:1px solid #d6e1e6;border-left:0}
- .experiment-choice{grid-template-columns:1fr 1fr;margin-bottom:9px}
- .light-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}
- .light-controls{padding:8px 10px}
- .condition-items{grid-template-columns:repeat(2,minmax(0,1fr))}
- .experiment-title,.condition-group{margin-top:7px}
- .condition-hint{margin:10px 0 0;padding-top:7px}
- .experiment-controls .condition-option:only-child{grid-column:1/-1}
- .experiment-controls .condition-option{min-height:32px;padding:7px}
- .condition-option small{display:none}
- .experiment-controls .condition-group h3{margin-bottom:4px}
- .growth-workspace .growth-tools button{padding-inline:6px}
+ #growth-controls{width:100%;height:auto}
+ #growth-controls aside{overflow:visible;height:auto;flex:none}
+ .trial-tabs{position:sticky;top:0;background:white;padding:8px 12px;z-index:3}
 }
 @media(max-width:680px){
- .growth-workspace .growth-tools button{padding-inline:4px;font-size:11px}
+ header:has(.root-entry) > div:first-child > div:nth-child(2){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:2px}
+ header .root-entry{grid-column:span 2}
+ header .root-entry:nth-child(-n+2){grid-column:span 3}
  .growth-workspace .growth-lab{padding:6px;gap:5px}
- .growth-workspace .comparison-grid{flex-basis:335px}
+ .growth-workspace .comparison-grid:has(.trial-selectors){flex-basis:452px}
  .growth-workspace .comparison-result{min-height:102px;padding:7px}
- .growth-workspace .setup-bar .setup-label{display:block;line-height:1.25}
- .growth-workspace .setup-label strong,.growth-workspace .setup-label span{display:block;font-size:11px}
- .growth-workspace .setup-label span:before{content:none}
- .growth-workspace button.setup-bar{padding:5px 6px;gap:6px;min-height:44px}
- .growth-workspace .setup-bar svg{width:12px}
- .growth-workspace .experiment-controls{padding:9px}
- .experiment-choice{gap:9px}
- .experiment-choice button{padding:8px 3px;font-size:11px}
- .experiment-controls .light-option{font-size:11px}
- .experiment-title{margin-top:5px}
- .condition-group{margin-top:4px}
- .growth-workspace .pair-presets,.growth-workspace .view-tools{flex-wrap:wrap}
- .growth-workspace .growth-play{position:static}
- .experiment-choice .experiment-targets{grid-template-columns:repeat(2,minmax(0,1fr))}
- .condition-group .condition-option{font-size:11px}
-}
-@media(max-width:960px) and (max-height:530px){
- .growth-workspace .comparison-grid{flex-basis:310px}
-}
-
-@media(max-width:960px){
- .experiment-controls[data-organ=root] .experiment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- .experiment-controls[data-organ=root] .experiment-title{grid-column:1/-1;margin-top:3px}
- .experiment-controls[data-organ=root] .condition-group,
- .experiment-controls[data-organ=root] .condition-items{display:contents}
- .experiment-controls[data-organ=root] .condition-group h3,.condition-hint{display:none}
- .experiment-controls[data-organ=root] .condition-option{grid-column:auto;justify-content:center;text-align:center}
-}
-@media(max-width:680px){
- .growth-workspace .growth-lab{gap:4px}
- .growth-workspace .experiment-controls{padding:7px 8px}
- .growth-workspace .experiment-choice{margin-bottom:6px}
- .growth-workspace .light-controls{padding:6px 8px}
- .growth-workspace .light-buttons{margin-top:5px;gap:4px}
- .growth-workspace .comparison-grid{flex-basis:326px}
- .growth-workspace .comparison-result{min-height:89px}
  .growth-workspace .comparison-result p{font-size:11px;line-height:1.31}
  .growth-workspace .comparison-result h3{margin-bottom:3px}
  .growth-workspace .distribution-key:not([hidden]){top:3px;left:3px;right:3px}
  .growth-workspace .distribution-key span{font-size:10px;min-width:0;max-width:46%;padding:2px 1px 7px}
  .growth-workspace .growth-note{line-height:1.2}
+ .trial-selectors{padding:5px;gap:4px;grid-template-columns:minmax(0,1fr)}
+ .trial-heading,.trial-organ,.trial-light{gap:3px}
+ .trial-heading b{width:19px;line-height:29px;font-size:11px}
+ .trial-heading button,.trial-selectors select{font-size:11px;padding-inline:2px}
+ .trial-heading .trial-edit{margin:0}
+ .trial-light{display:grid;grid-template-columns:1fr 1fr}
+ .trial-light button{font-size:10px}
+ .growth-workspace .pair-presets,.growth-workspace .view-tools{flex-wrap:wrap}
+ .growth-workspace .growth-play{position:static}
+}
+.back-models,.trial-tabs.root-return{display:none}
+@media(max-width:960px){
+ .trial-tabs.root-return{display:flex;padding-bottom:0}
+ .trial-tabs .back-models{display:block;font-size:11px;color:#075c51;background:#eaf8f5}
+ .trial-tabs button{font-size:11px;padding:5px 3px}
+}
+@media(max-width:680px){
+ .growth-workspace .pair-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .growth-workspace .growth-tools button{font-size:10px;padding:4px}
+ .growth-workspace .view-tools{width:100%}
+ .growth-workspace .trial-light button{padding-inline:0}
+ .growth-workspace .trial-heading button{font-size:10px}
+ .growth-workspace .comparison-grid{gap:6px}
+}
+@media(max-width:365px){
+ .trial-heading{display:grid;grid-template-columns:20px 1fr}
+ .trial-heading .trial-edit{grid-column:1/-1}
+ .growth-workspace .comparison-grid:has(.trial-selectors){flex-basis:500px}
 }
 </style></head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-100 selection:text-amber-900">
@@ -294,6 +269,18 @@ main[data-cue]+div{display:none}
 // Both the page and the recording read this language. Only the display strings
 // are localised. Experiment identifiers and timeline values stay unchanged.
 const labChinese={
+  "Radioactive Auxin":"放射性生長素","Back to models":"返回模型","Back to root":"返回根部模型",
+  "Classic · Shoots":"經典實驗 · 莖","Classic · Roots":"經典實驗 · 根","Split Agar":"分隔瓊脂","Comparison":"比較實驗",
+  "Intact root":"完整的根","Light-Proof Collar on Root":"根部套上遮光環","Root tip":"根尖","Dark":"黑暗",
+  "My setups":"我的裝置","Use my root setup":"套用我的根部裝置","Use my shoot setup":"套用我的莖部裝置","Custom setup":"自訂裝置",
+  "Mica plate":"雲母片","Curves right":"向右彎曲","Curves left":"向左彎曲","Auxin passes through agar.":"生長素可穿過瓊脂。",
+  "The model removes the tip and stops its auxin supply.":"在模型中，切去根尖後，來自根尖的生長素供應停止。",
+  "The mica barrier blocks the modelled auxin path.":"在模型中，雲母片阻隔生長素的運送。",
+  "More auxin reaches the right side, slowing elongation there.":"右側獲得較多生長素，伸長較慢。",
+  "More auxin reaches the left side, slowing elongation there.":"左側獲得較多生長素，伸長較慢。",
+  "In this model the opaque cap shields the tip. Both sides elongate equally.":"在模型中，不透光的帽遮蓋根尖，兩側以相同速度伸長。",
+  "Tip, agar and mica treatments are model predictions based on the shoot experiments.":"根尖、瓊脂和雲母片的處理結果，是根據莖部實驗推算的模型預測。",
+
   "Root":"根","Shoot":"莖","Root experiments":"根部實驗","Shoot experiments":"莖部實驗",
   "Experiment controls":"實驗控制面板","Edit experiment":"選擇要調整的實驗","Controls":"控制面板",
   "Gravity & moisture":"重力與水分","Auxin concentration":"生長素濃度","Auxin":"生長素",
@@ -5251,7 +5238,7 @@ function cm({ labMode: t, config: q, splitConfig: A, radioConfig: k, progress: x
       d.current.toPos.set(...Y.pos), d.current.toTarget.set(...Y.target), d.current.active = true, (B = g.current) == null || B.call(g);
     }, [n, a, t]), CA.useEffect(()=>{g.current?.()},[linked?.view,linked?.dots,linked?.arrows,linked?.labels,labLanguage]), labJSX("div", { ref: l, className: "relative h-full w-full cursor-grab active:cursor-grabbing", "aria-label": "Interactive 3D Auxin Coleoptile Laboratory Viewport" });
   }
-const Km=[{value:"overhead",label:"Overhead"},{value:"left",label:"Left Light"},{value:"right",label:"Right Light"}],Um=[{value:"center",label:"Intact Center"},{value:"removed",label:"Removed"},{value:"left",label:"Left Side"},{value:"right",label:"Right Side"}],Qm=[{value:"none",label:"None"},{value:"full",label:"Full Plate"},{value:"left",label:"Left Side"},{value:"right",label:"Right Side"}];function pm({labMode:t,config:q,splitConfig:A,radioConfig:k,progress:x,activePresetId:i,onApplyPreset:s,onUpdateConfig:n,onUpdateSplitConfig:a,onOpenSplitAgar:r,onUpdateRadioConfig:I,onOpenRadioactive:E,onReset:l}){if(t==="radioactive"){const p=x<.25?0:x<.38?1:2,C=[{id:"all",label:"All 3 Set-ups"},{id:"setup1",label:"Zoom Set-up I"},{id:"setup2",label:"Zoom Set-up II"},{id:"setup3",label:"Zoom Set-up III"}];return labJSXs("aside",{className:"uni-scroll flex h-full w-full flex-col gap-4 overflow-y-auto border-l border-slate-200 bg-white p-4",children:[labJSX("div",{className:"rounded-xl border border-amber-200 bg-amber-50/75 p-3",children:labJSXs("div",{className:"flex items-center justify-between gap-2",children:[labJSXs("span",{className:"flex items-center gap-1.5 text-xs font-bold text-slate-900",children:[labJSX(xM,{className:"h-4 w-4 text-amber-600"}),"Radioactive Auxin Tracer"]}),labJSX("span",{className:"rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 shadow-2xs",children:"Ch 15 P.18"})]})}),labJSXs("section",{children:[labJSXs("div",{className:"mb-2 flex items-center justify-between",children:[labJSX("h2",{className:"text-xs font-bold tracking-wide text-slate-800 uppercase",children:"Experiment Stage"}),labJSXs("button",{type:"button",onClick:l,className:"inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800",children:[labJSX(ki,{className:"h-3 w-3"}),"Reset"]})]}),labJSXs("div",{className:"grid grid-cols-1 gap-1.5",children:[labJSX("button",{type:"button",onClick:()=>I({},.18),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${p===0?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:"1. Apply Agar · 0–15m"}),labJSX("button",{type:"button",onClick:()=>I({},.37),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${p===1?"border-sky-600 bg-sky-50 text-sky-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:"2. Agar Removed · 15m (Seal N₂)"}),labJSX("button",{type:"button",onClick:()=>I({},1),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${p===2?"border-slate-900 bg-slate-900 text-white":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:"3. After 5 Hours"})]})]}),labJSXs("section",{className:"border-t border-slate-200 pt-3.5",children:[labJSXs("h2",{className:"mb-2 flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(IK,{className:"h-3.5 w-3.5 text-amber-600"}),"Inspect Cell Stains"]}),labJSX("div",{className:"grid grid-cols-2 gap-1.5",children:C.map(Q=>{const K=k.focus===Q.id;return labJSX("button",{type:"button",onClick:()=>I({focus:Q.id}),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${K?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:Q.label},Q.id)})})]})]})}if(t==="splitAgar"){const p=x<.45?"collection":"bioassay",C=A.variant==="full";return labJSXs("aside",{className:"uni-scroll flex h-full w-full flex-col gap-4 overflow-y-auto border-l border-slate-200 bg-white p-4",children:[labJSX("div",{className:`rounded-xl border p-3 ${p==="collection"?"border-amber-200 bg-amber-50/75":"border-indigo-200 bg-indigo-50/75"}`,children:labJSXs("div",{className:"flex items-center justify-between gap-2",children:[labJSXs("span",{className:"flex items-center gap-1.5 text-xs font-bold text-slate-900",children:[p==="collection"?labJSX(sM,{className:"h-4 w-4 text-amber-600"}):labJSX(lK,{className:"h-4 w-4 text-indigo-600"}),p==="collection"?"Stage 1 · Unilateral Left Light":"Stage 2 · In Darkness Bioassay"]}),labJSX("span",{className:"rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 shadow-2xs",children:"Ch 15 P.19"})]})}),labJSXs("section",{children:[labJSXs("div",{className:"mb-2 flex items-center justify-between",children:[labJSXs("h2",{className:"flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(pK,{className:"h-3.5 w-3.5 text-amber-600"}),"Vertical Mica Treatment"]}),labJSXs("button",{type:"button",onClick:l,className:"inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800",children:[labJSX(ki,{className:"h-3 w-3"}),"Reset"]})]}),labJSXs("div",{className:"space-y-2",children:[labJSXs("button",{type:"button",onClick:()=>a({variant:"full"}),className:`w-full rounded-xl border p-3 text-left transition ${C?"border-slate-900 bg-slate-900 text-white shadow-sm":"border-slate-200 bg-slate-50/70 text-slate-800 hover:bg-white"}`,children:[labJSXs("div",{className:"flex items-center justify-between",children:[labJSX("span",{className:"text-xs font-bold",children:"Set W & X · Full Vertical Mica"}),labJSX("span",{className:`rounded-full px-2 py-0.5 text-[10px] font-semibold ${C?"bg-amber-400/20 text-amber-200":"bg-slate-200 text-slate-700"}`,children:"24° / 24°"})]}),labJSX("p",{className:`mt-1 text-[11px] ${C?"text-slate-300":"text-slate-500"}`,children:"Mica splits the entire coleoptile tip and agar blocks L & R completely."})]}),labJSXs("button",{type:"button",onClick:()=>a({variant:"partial"}),className:`w-full rounded-xl border p-3 text-left transition ${C?"border-slate-200 bg-slate-50/70 text-slate-800 hover:bg-white":"border-slate-900 bg-slate-900 text-white shadow-sm"}`,children:[labJSXs("div",{className:"flex items-center justify-between",children:[labJSX("span",{className:"text-xs font-bold",children:"Set Y & Z · Partial Vertical Mica"}),labJSX("span",{className:`rounded-full px-2 py-0.5 text-[10px] font-semibold ${C?"bg-slate-200 text-slate-700":"bg-amber-400/20 text-amber-200"}`,children:"12° / 31°"})]}),labJSX("p",{className:`mt-1 text-[11px] ${C?"text-slate-500":"text-slate-300"}`,children:"Mica inserted at bottom of tip only; upper tip allows lateral auxin movement."})]})]})]}),labJSXs("section",{className:"border-t border-slate-200 pt-3.5",children:[labJSX("h2",{className:"mb-2 text-xs font-bold tracking-wide text-slate-800 uppercase",children:"Experiment Stage"}),labJSXs("div",{className:"grid grid-cols-2 gap-2",children:[labJSXs("button",{type:"button",onClick:()=>a({stage:"collection"},"collection"),className:`rounded-lg border px-2.5 py-2 text-left transition ${p==="collection"?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX("div",{className:"text-[11px] font-bold",children:"1. Unilateral Light"}),labJSX("div",{className:"text-[10px] text-slate-500",children:"Collect in Agar L & R"})]}),labJSXs("button",{type:"button",onClick:()=>a({stage:"bioassay"},"bioassay"),className:`rounded-lg border px-2.5 py-2 text-left transition ${p==="bioassay"?"border-indigo-600 bg-indigo-50 text-indigo-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX("div",{className:"text-[11px] font-bold",children:"2. In Darkness"}),labJSXs("div",{className:"text-[10px] text-slate-500",children:["Compare ",C?"W & X":"Y & Z"]})]})]})]})]})}const c=["Tip & Light-Proof","Agar & Diffusion","Mica & Offset Tip"];return labJSXs("aside",{className:"uni-scroll flex h-full w-full flex-col gap-4 overflow-y-auto border-l border-slate-200 bg-white p-4",children:[labJSXs("div",{className:"rounded-xl border border-amber-200/90 bg-amber-50/75 p-3",children:[labJSX("div",{className:"flex items-center justify-between gap-2",children:labJSXs("span",{className:"flex items-center gap-1.5 text-xs font-bold text-amber-950",children:[labJSX(sM,{className:"h-4 w-4 text-amber-600"}),"Light Source"]})}),labJSX("div",{className:"mt-2 grid grid-cols-3 gap-1.5",children:Km.map(p=>{const C=q.lightDirection===p.value;return labJSX("button",{type:"button",onClick:()=>n({lightDirection:p.value}),className:`rounded-lg border px-2 py-1.5 text-center transition ${C?"border-amber-600 bg-amber-500 text-white shadow-xs":"border-amber-200 bg-white text-slate-700 hover:bg-amber-50"}`,children:labJSX("div",{className:"text-[11px] font-semibold",children:p.label})},p.value)})})]}),labJSXs("section",{children:[labJSXs("div",{className:"mb-2 flex items-center justify-between",children:[labJSXs("h2",{className:"flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(xM,{className:"h-3.5 w-3.5 text-amber-600"}),"Ch 15 Experiment Setups"]}),labJSXs("button",{type:"button",onClick:l,className:"inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800",children:[labJSX(ki,{className:"h-3 w-3"}),"Reset"]})]}),labJSXs("div",{className:"space-y-3",children:[c.map(p=>labJSXs("div",{children:[labJSX("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500",children:p}),labJSX("div",{className:"grid grid-cols-1 gap-1.5",children:ti.filter(C=>C.group===p).map(C=>{const Q=C.id===i;return labJSXs("button",{type:"button",onClick:()=>s(C.id),className:`group flex w-full items-center justify-between rounded-lg border px-2.5 py-2 text-left transition ${Q?"border-slate-900 bg-slate-900 text-white shadow-sm":"border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-white"}`,children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:C.title})}),labJSX("span",{className:`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${Q?"bg-amber-400/20 text-amber-200":"bg-slate-200/70 text-slate-600"}`,children:C.badge})]},C.id)})})]},p)),labJSXs("div",{children:[labJSX("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500",children:"Vertical Mica & Split Agar (P.19)"}),labJSXs("div",{className:"grid grid-cols-1 gap-1.5",children:[labJSXs("button",{type:"button",onClick:()=>r("full"),className:"group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-left text-slate-800 transition hover:border-slate-300 hover:bg-white",children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:"Full Vertical Mica (Set W & X)"})}),labJSX("span",{className:"shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800",children:"P.19 W/X"})]}),labJSXs("button",{type:"button",onClick:()=>r("partial"),className:"group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-left text-slate-800 transition hover:border-slate-300 hover:bg-white",children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:"Partial Vertical Mica (Set Y & Z)"})}),labJSX("span",{className:"shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800",children:"P.19 Y/Z"})]})]})]}),labJSXs("div",{children:[labJSX("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500",children:"Radioactive Auxin (P.18)"}),labJSXs("button",{type:"button",onClick:E,className:"group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-left text-slate-800 transition hover:border-slate-300 hover:bg-white",children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:"Radioactive Auxin (Set-up I–III)"})}),labJSX("span",{className:"shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800",children:"P.18"})]})]})]})]}),labJSXs("section",{className:"border-t border-slate-200 pt-3.5",children:[labJSXs("h2",{className:"mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(rK,{className:"h-3.5 w-3.5 text-emerald-600"}),"Custom Setup Controls"]}),labJSXs("div",{className:"mb-3",children:[labJSX("label",{className:"mb-1.5 block text-[11px] font-semibold text-slate-600",children:"Coleoptile Tip"}),labJSX("div",{className:"grid grid-cols-2 gap-1.5",children:Um.map(p=>{const C=q.tipMode===p.value;return labJSX("button",{type:"button",onClick:()=>n({tipMode:p.value,hasCap:p.value==="removed"?!1:q.hasCap}),className:`rounded-md border px-2 py-1.5 text-left transition ${C?"border-emerald-600 bg-emerald-50 text-emerald-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:labJSX("div",{className:"text-[11px] font-semibold",children:p.label})},p.value)})})]}),labJSXs("div",{className:"mb-3",children:[labJSX("label",{className:"mb-1.5 block text-[11px] font-semibold text-slate-600",children:"Mica Plate (Impermeable)"}),labJSX("div",{className:"grid grid-cols-2 gap-1.5",children:Qm.map(p=>{const C=q.micaMode===p.value;return labJSX("button",{type:"button",onClick:()=>n({micaMode:p.value}),className:`rounded-md border px-2 py-1.5 text-left transition ${C?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:labJSX("div",{className:"text-[11px] font-semibold",children:p.label})},p.value)})})]}),labJSXs("div",{className:"space-y-1.5",children:[labJSXs("label",{className:"flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 hover:bg-white",children:[labJSX("div",{className:"text-xs font-semibold text-slate-800",children:"Agar Block"}),labJSX("input",{type:"checkbox",checked:q.hasAgar,onChange:p=>n({hasAgar:p.target.checked}),className:"h-4 w-4 accent-slate-900"})]}),labJSXs("label",{className:`flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 ${q.tipMode==="removed"?"cursor-not-allowed bg-slate-100 opacity-55":"cursor-pointer bg-slate-50/70 hover:bg-white"}`,children:[labJSX("div",{className:"text-xs font-semibold text-slate-800",children:"Light-Proof Cap"}),labJSX("input",{type:"checkbox",disabled:q.tipMode==="removed",checked:q.hasCap&&q.tipMode!=="removed",onChange:p=>n({hasCap:p.target.checked}),className:"h-4 w-4 accent-slate-900"})]}),labJSXs("label",{className:"flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 hover:bg-white",children:[labJSX("div",{className:"text-xs font-semibold text-slate-800",children:"Light-Proof Collar"}),labJSX("input",{type:"checkbox",checked:q.hasCollar,onChange:p=>n({hasCollar:p.target.checked}),className:"h-4 w-4 accent-slate-900"})]})]})]})]})}function Cm({open:t,onClose:q}){return t?labJSXs("div",{className:"fixed inset-y-0 left-0 z-40 flex w-full max-w-md flex-col border-r border-slate-200 bg-white shadow-2xl",children:[labJSXs("div",{className:"flex items-center justify-between border-b border-slate-200 px-4 py-3",children:[labJSXs("div",{className:"flex items-center gap-2",children:[labJSX("span",{className:"flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-700",children:labJSX(tM,{className:"h-4 w-4"})}),labJSXs("div",{children:[labJSX("h2",{className:"text-sm font-bold text-slate-900",children:"HKDSE Biology Ch 15 · Auxin Notes"}),labJSX("p",{className:"text-[11px] text-slate-500",children:"Aligned with MichaelY Revision Notes (P.15–21)"})]})]}),labJSX("button",{type:"button",onClick:q,className:"rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900","aria-label":"Close Ch 15 Notes",children:labJSX(nM,{className:"h-4 w-4"})})]}),labJSXs("div",{className:"uni-scroll flex-1 space-y-4 overflow-y-auto p-4",children:[CK.map(A=>labJSXs("div",{className:"rounded-xl border border-slate-200 bg-slate-50/70 p-3.5",children:[labJSX("h3",{className:"text-xs font-bold text-slate-900",children:A.heading}),labJSX("ul",{className:"mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700",children:A.points.map((k,x)=>labJSXs("li",{className:"flex gap-2",children:[labJSX("span",{className:"mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"}),labJSX("span",{children:k})]},x))})]},A.heading)),labJSXs("div",{className:"rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-950",children:[labJSX("div",{className:"font-bold",children:"Experimental Group vs. Control Group (P.16)"}),labJSX("p",{className:"mt-1 leading-relaxed text-emerald-900/90",children:"Experimental group includes the factor to be tested (e.g., agar block containing auxins). Control group omits ONLY that factor (e.g., plain agar block without auxins) while keeping all other factors completely identical."})]})]})]}):null}function hm({labMode:t,progress:q,isPlaying:A,speed:k,onTogglePlay:x,onScrub:i,onResetTime:s,onToggleSpeed:n}){const a=t==="splitAgar",r=t==="radioactive",I=q<.45?"collection":"bioassay",E=I==="collection"?Math.min(1,q/.44):Math.min(1,(q-.45)/.55),l=a?I==="collection"?0:Math.round(E*48):Math.round(q*48),c=a?I==="collection"?"Stage 1":`S2 · ${l}h`:r?q<.25?`${Math.round(q/.25*15)}m`:q<.38?"15m":`${((q-.38)/.62*5).toFixed(1)}h`:`${l}h`;return labJSX("div",{className:"pointer-events-auto absolute bottom-3 left-1/2 z-10 w-[min(94%,680px)] -translate-x-1/2 rounded-2xl border border-slate-200/90 bg-white/94 px-3.5 py-2.5 shadow-lg backdrop-blur-md",children:labJSXs("div",{className:"flex flex-wrap items-center gap-2.5",children:[labJSXs("button",{type:"button",onClick:x,className:"inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800",children:[A?labJSX(oM,{className:"h-3.5 w-3.5"}):labJSX(iM,{className:"h-3.5 w-3.5"}),A?"Pause":q>=.99?"Replay":"Simulate"]}),labJSXs("button",{type:"button",onClick:s,className:"inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100",title:"Reset time to start",children:[labJSX(ki,{className:"h-3.5 w-3.5"}),"Reset"]}),labJSXs("div",{className:"flex min-w-[140px] flex-1 items-center gap-2",children:[labJSX("input",{type:"range",min:0,max:1e3,value:Math.round(q*1e3),onChange:p=>i(Number(p.target.value)/1e3),"aria-label":"Simulation timeline",className:"h-1.5 w-full cursor-pointer accent-amber-500"}),labJSX("span",{className:"w-16 shrink-0 text-right font-mono text-xs font-bold text-slate-800 tabular-nums",children:c})]}),labJSXs("button",{type:"button",onClick:n,className:"rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100",title:"Playback speed",children:[k,"×"]})]})})}const mx=[{id:"ch1_tropisms",title:"1. Auxins & Tropisms",titleYue:"1. 生長素與向性",notesRef:"P.15",scriptYue:`歡迎嚟到第十五課，生長素互動實驗室。首先，生長素係一種植物激素。佢哋主要喺根同莖嘅頂端分生組織產生，然後擴散到伸長區，透過促進細胞伸長，嚟帶動初生生長。
+const Km=[{value:"overhead",label:"Overhead"},{value:"left",label:"Left Light"},{value:"right",label:"Right Light"}],Um=[{value:"center",label:"Intact Center"},{value:"removed",label:"Removed"},{value:"left",label:"Left Side"},{value:"right",label:"Right Side"}],Qm=[{value:"none",label:"None"},{value:"full",label:"Full Plate"},{value:"left",label:"Left Side"},{value:"right",label:"Right Side"}];function pm({labMode:t,config:q,splitConfig:A,radioConfig:k,progress:x,activePresetId:i,onApplyPreset:s,onUpdateConfig:n,onUpdateSplitConfig:a,onOpenSplitAgar:r,onUpdateRadioConfig:I,onOpenRadioactive:E,onReset:l,root=false,context=null,additional=null}){if(t==="radioactive"){const p=x<.25?0:x<.38?1:2,C=[{id:"all",label:"All 3 Set-ups"},{id:"setup1",label:"Zoom Set-up I"},{id:"setup2",label:"Zoom Set-up II"},{id:"setup3",label:"Zoom Set-up III"}];return labJSXs("aside",{className:"uni-scroll flex h-full w-full flex-col gap-4 overflow-y-auto border-l border-slate-200 bg-white p-4",children:[labJSX("div",{className:"rounded-xl border border-amber-200 bg-amber-50/75 p-3",children:labJSXs("div",{className:"flex items-center justify-between gap-2",children:[labJSXs("span",{className:"flex items-center gap-1.5 text-xs font-bold text-slate-900",children:[labJSX(xM,{className:"h-4 w-4 text-amber-600"}),"Radioactive Auxin Tracer"]}),labJSX("span",{className:"rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 shadow-2xs",children:"Ch 15 P.18"})]})}),labJSXs("section",{children:[labJSXs("div",{className:"mb-2 flex items-center justify-between",children:[labJSX("h2",{className:"text-xs font-bold tracking-wide text-slate-800 uppercase",children:"Experiment Stage"}),labJSXs("button",{type:"button",onClick:l,className:"inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800",children:[labJSX(ki,{className:"h-3 w-3"}),"Reset"]})]}),labJSXs("div",{className:"grid grid-cols-1 gap-1.5",children:[labJSX("button",{type:"button",onClick:()=>I({},.18),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${p===0?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:"1. Apply Agar · 0–15m"}),labJSX("button",{type:"button",onClick:()=>I({},.37),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${p===1?"border-sky-600 bg-sky-50 text-sky-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:"2. Agar Removed · 15m (Seal N₂)"}),labJSX("button",{type:"button",onClick:()=>I({},1),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${p===2?"border-slate-900 bg-slate-900 text-white":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:"3. After 5 Hours"})]})]}),labJSXs("section",{className:"border-t border-slate-200 pt-3.5",children:[labJSXs("h2",{className:"mb-2 flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(IK,{className:"h-3.5 w-3.5 text-amber-600"}),"Inspect Cell Stains"]}),labJSX("div",{className:"grid grid-cols-2 gap-1.5",children:C.map(Q=>{const K=k.focus===Q.id;return labJSX("button",{type:"button",onClick:()=>I({focus:Q.id}),className:`rounded-lg border px-2.5 py-2 text-left text-[11px] font-semibold transition ${K?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:Q.label},Q.id)})})]})]})}if(t==="splitAgar"){const p=x<.45?"collection":"bioassay",C=A.variant==="full";return labJSXs("aside",{className:"uni-scroll flex h-full w-full flex-col gap-4 overflow-y-auto border-l border-slate-200 bg-white p-4",children:[labJSX("div",{className:`rounded-xl border p-3 ${p==="collection"?"border-amber-200 bg-amber-50/75":"border-indigo-200 bg-indigo-50/75"}`,children:labJSXs("div",{className:"flex items-center justify-between gap-2",children:[labJSXs("span",{className:"flex items-center gap-1.5 text-xs font-bold text-slate-900",children:[p==="collection"?labJSX(sM,{className:"h-4 w-4 text-amber-600"}):labJSX(lK,{className:"h-4 w-4 text-indigo-600"}),p==="collection"?"Stage 1 · Unilateral Left Light":"Stage 2 · In Darkness Bioassay"]}),labJSX("span",{className:"rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 shadow-2xs",children:"Ch 15 P.19"})]})}),labJSXs("section",{children:[labJSXs("div",{className:"mb-2 flex items-center justify-between",children:[labJSXs("h2",{className:"flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(pK,{className:"h-3.5 w-3.5 text-amber-600"}),"Vertical Mica Treatment"]}),labJSXs("button",{type:"button",onClick:l,className:"inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800",children:[labJSX(ki,{className:"h-3 w-3"}),"Reset"]})]}),labJSXs("div",{className:"space-y-2",children:[labJSXs("button",{type:"button",onClick:()=>a({variant:"full"}),className:`w-full rounded-xl border p-3 text-left transition ${C?"border-slate-900 bg-slate-900 text-white shadow-sm":"border-slate-200 bg-slate-50/70 text-slate-800 hover:bg-white"}`,children:[labJSXs("div",{className:"flex items-center justify-between",children:[labJSX("span",{className:"text-xs font-bold",children:"Set W & X · Full Vertical Mica"}),labJSX("span",{className:`rounded-full px-2 py-0.5 text-[10px] font-semibold ${C?"bg-amber-400/20 text-amber-200":"bg-slate-200 text-slate-700"}`,children:"24° / 24°"})]}),labJSX("p",{className:`mt-1 text-[11px] ${C?"text-slate-300":"text-slate-500"}`,children:"Mica splits the entire coleoptile tip and agar blocks L & R completely."})]}),labJSXs("button",{type:"button",onClick:()=>a({variant:"partial"}),className:`w-full rounded-xl border p-3 text-left transition ${C?"border-slate-200 bg-slate-50/70 text-slate-800 hover:bg-white":"border-slate-900 bg-slate-900 text-white shadow-sm"}`,children:[labJSXs("div",{className:"flex items-center justify-between",children:[labJSX("span",{className:"text-xs font-bold",children:"Set Y & Z · Partial Vertical Mica"}),labJSX("span",{className:`rounded-full px-2 py-0.5 text-[10px] font-semibold ${C?"bg-slate-200 text-slate-700":"bg-amber-400/20 text-amber-200"}`,children:"12° / 31°"})]}),labJSX("p",{className:`mt-1 text-[11px] ${C?"text-slate-500":"text-slate-300"}`,children:"Mica inserted at bottom of tip only; upper tip allows lateral auxin movement."})]})]})]}),labJSXs("section",{className:"border-t border-slate-200 pt-3.5",children:[labJSX("h2",{className:"mb-2 text-xs font-bold tracking-wide text-slate-800 uppercase",children:"Experiment Stage"}),labJSXs("div",{className:"grid grid-cols-2 gap-2",children:[labJSXs("button",{type:"button",onClick:()=>a({stage:"collection"},"collection"),className:`rounded-lg border px-2.5 py-2 text-left transition ${p==="collection"?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX("div",{className:"text-[11px] font-bold",children:"1. Unilateral Light"}),labJSX("div",{className:"text-[10px] text-slate-500",children:"Collect in Agar L & R"})]}),labJSXs("button",{type:"button",onClick:()=>a({stage:"bioassay"},"bioassay"),className:`rounded-lg border px-2.5 py-2 text-left transition ${p==="bioassay"?"border-indigo-600 bg-indigo-50 text-indigo-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX("div",{className:"text-[11px] font-bold",children:"2. In Darkness"}),labJSXs("div",{className:"text-[10px] text-slate-500",children:["Compare ",C?"W & X":"Y & Z"]})]})]})]})]})}const c=["Tip & Light-Proof","Agar & Diffusion","Mica & Offset Tip"];return labJSXs("aside",{className:"uni-scroll flex h-full w-full flex-col gap-4 overflow-y-auto border-l border-slate-200 bg-white p-4",children:[labJSXs("div",{className:"rounded-xl border border-amber-200/90 bg-amber-50/75 p-3",children:[labJSX("div",{className:"flex items-center justify-between gap-2",children:labJSXs("span",{className:"flex items-center gap-1.5 text-xs font-bold text-amber-950",children:[labJSX(sM,{className:"h-4 w-4 text-amber-600"}),"Light Source"]})}),labJSX("div",{className:"mt-2 grid grid-cols-3 gap-1.5",children:Km.map(p=>{const C=q.lightDirection===p.value;return labJSX("button",{type:"button",onClick:()=>n({lightDirection:p.value}),"aria-pressed":C,className:`rounded-lg border px-2 py-1.5 text-center transition ${C?"border-amber-600 bg-amber-500 text-white shadow-xs":"border-amber-200 bg-white text-slate-700 hover:bg-amber-50"}`,children:labJSX("div",{className:"text-[11px] font-semibold",children:p.label})},p.value)})})]}),labJSXs("section",{children:[labJSXs("div",{className:"mb-2 flex items-center justify-between",children:[labJSXs("h2",{className:"flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(xM,{className:"h-3.5 w-3.5 text-amber-600"}),"Ch 15 Experiment Setups"]}),labJSXs("button",{type:"button",onClick:l,className:"inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800",children:[labJSX(ki,{className:"h-3 w-3"}),"Reset"]})]}),labJSXs("div",{className:"space-y-3",children:[context,c.map(p=>labJSXs("div",{children:[labJSX("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500",children:p}),labJSX("div",{className:"grid grid-cols-1 gap-1.5",children:ti.filter(C=>C.group===p).map(C=>{const Q=C.id===i;return labJSXs("button",{type:"button",onClick:()=>s(C.id),"data-preset":C.id,"aria-pressed":Q,className:`group flex w-full items-center justify-between rounded-lg border px-2.5 py-2 text-left transition ${Q?"border-slate-900 bg-slate-900 text-white shadow-sm":"border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-white"}`,children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:root?GrowthLab.namedSetup("root",C):C.title})}),labJSX("span",{className:`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${Q?"bg-amber-400/20 text-amber-200":"bg-slate-200/70 text-slate-600"}`,children:root?"Root":C.badge})]},C.id)})})]},p)),additional,labJSXs("div",{children:[labJSX("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500",children:"Vertical Mica & Split Agar (P.19)"}),labJSXs("div",{className:"grid grid-cols-1 gap-1.5",children:[labJSXs("button",{type:"button",onClick:()=>r("full"),className:"group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-left text-slate-800 transition hover:border-slate-300 hover:bg-white",children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:"Full Vertical Mica (Set W & X)"})}),labJSX("span",{className:"shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800",children:"P.19 W/X"})]}),labJSXs("button",{type:"button",onClick:()=>r("partial"),className:"group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-left text-slate-800 transition hover:border-slate-300 hover:bg-white",children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:"Partial Vertical Mica (Set Y & Z)"})}),labJSX("span",{className:"shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800",children:"P.19 Y/Z"})]})]})]}),labJSXs("div",{children:[labJSX("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500",children:"Radioactive Auxin (P.18)"}),labJSXs("button",{type:"button",onClick:E,className:"group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-left text-slate-800 transition hover:border-slate-300 hover:bg-white",children:[labJSX("div",{className:"min-w-0 pr-2",children:labJSX("div",{className:"truncate text-xs font-semibold",children:"Radioactive Auxin (Set-up I–III)"})}),labJSX("span",{className:"shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800",children:"P.18"})]})]})]})]}),labJSXs("section",{className:"border-t border-slate-200 pt-3.5",children:[labJSXs("h2",{className:"mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase",children:[labJSX(rK,{className:"h-3.5 w-3.5 text-emerald-600"}),"Custom Setup Controls"]}),labJSXs("div",{className:"mb-3",children:[labJSX("label",{className:"mb-1.5 block text-[11px] font-semibold text-slate-600",children:root?"Root tip":"Coleoptile Tip"}),labJSX("div",{className:"grid grid-cols-2 gap-1.5",children:Um.map(p=>{const C=q.tipMode===p.value;return labJSX("button",{type:"button",onClick:()=>n({tipMode:p.value,hasCap:p.value==="removed"?!1:q.hasCap}),className:`rounded-md border px-2 py-1.5 text-left transition ${C?"border-emerald-600 bg-emerald-50 text-emerald-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:labJSX("div",{className:"text-[11px] font-semibold",children:p.label})},p.value)})})]}),labJSXs("div",{className:"mb-3",children:[labJSX("label",{className:"mb-1.5 block text-[11px] font-semibold text-slate-600",children:"Mica Plate (Impermeable)"}),labJSX("div",{className:"grid grid-cols-2 gap-1.5",children:Qm.map(p=>{const C=q.micaMode===p.value;return labJSX("button",{type:"button",onClick:()=>n({micaMode:p.value}),className:`rounded-md border px-2 py-1.5 text-left transition ${C?"border-amber-600 bg-amber-50 text-amber-950":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:labJSX("div",{className:"text-[11px] font-semibold",children:p.label})},p.value)})})]}),labJSXs("div",{className:"space-y-1.5",children:[labJSXs("label",{className:"flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 hover:bg-white",children:[labJSX("div",{className:"text-xs font-semibold text-slate-800",children:"Agar Block"}),labJSX("input",{type:"checkbox",checked:q.hasAgar,onChange:p=>n({hasAgar:p.target.checked}),className:"h-4 w-4 accent-slate-900"})]}),labJSXs("label",{className:`flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 ${q.tipMode==="removed"?"cursor-not-allowed bg-slate-100 opacity-55":"cursor-pointer bg-slate-50/70 hover:bg-white"}`,children:[labJSX("div",{className:"text-xs font-semibold text-slate-800",children:"Light-Proof Cap"}),labJSX("input",{type:"checkbox",disabled:q.tipMode==="removed",checked:q.hasCap&&q.tipMode!=="removed",onChange:p=>n({hasCap:p.target.checked}),className:"h-4 w-4 accent-slate-900"})]}),labJSXs("label",{className:"flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 hover:bg-white",children:[labJSX("div",{className:"text-xs font-semibold text-slate-800",children:"Light-Proof Collar"}),labJSX("input",{type:"checkbox",checked:q.hasCollar,onChange:p=>n({hasCollar:p.target.checked}),className:"h-4 w-4 accent-slate-900"})]})]})]})]})}function Cm({open:t,onClose:q}){return t?labJSXs("div",{className:"fixed inset-y-0 left-0 z-40 flex w-full max-w-md flex-col border-r border-slate-200 bg-white shadow-2xl",children:[labJSXs("div",{className:"flex items-center justify-between border-b border-slate-200 px-4 py-3",children:[labJSXs("div",{className:"flex items-center gap-2",children:[labJSX("span",{className:"flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-700",children:labJSX(tM,{className:"h-4 w-4"})}),labJSXs("div",{children:[labJSX("h2",{className:"text-sm font-bold text-slate-900",children:"HKDSE Biology Ch 15 · Auxin Notes"}),labJSX("p",{className:"text-[11px] text-slate-500",children:"Aligned with MichaelY Revision Notes (P.15–21)"})]})]}),labJSX("button",{type:"button",onClick:q,className:"rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900","aria-label":"Close Ch 15 Notes",children:labJSX(nM,{className:"h-4 w-4"})})]}),labJSXs("div",{className:"uni-scroll flex-1 space-y-4 overflow-y-auto p-4",children:[CK.map(A=>labJSXs("div",{className:"rounded-xl border border-slate-200 bg-slate-50/70 p-3.5",children:[labJSX("h3",{className:"text-xs font-bold text-slate-900",children:A.heading}),labJSX("ul",{className:"mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700",children:A.points.map((k,x)=>labJSXs("li",{className:"flex gap-2",children:[labJSX("span",{className:"mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"}),labJSX("span",{children:k})]},x))})]},A.heading)),labJSXs("div",{className:"rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-950",children:[labJSX("div",{className:"font-bold",children:"Experimental Group vs. Control Group (P.16)"}),labJSX("p",{className:"mt-1 leading-relaxed text-emerald-900/90",children:"Experimental group includes the factor to be tested (e.g., agar block containing auxins). Control group omits ONLY that factor (e.g., plain agar block without auxins) while keeping all other factors completely identical."})]})]})]}):null}function hm({labMode:t,progress:q,isPlaying:A,speed:k,onTogglePlay:x,onScrub:i,onResetTime:s,onToggleSpeed:n}){const a=t==="splitAgar",r=t==="radioactive",I=q<.45?"collection":"bioassay",E=I==="collection"?Math.min(1,q/.44):Math.min(1,(q-.45)/.55),l=a?I==="collection"?0:Math.round(E*48):Math.round(q*48),c=a?I==="collection"?"Stage 1":`S2 · ${l}h`:r?q<.25?`${Math.round(q/.25*15)}m`:q<.38?"15m":`${((q-.38)/.62*5).toFixed(1)}h`:`${l}h`;return labJSX("div",{className:"pointer-events-auto absolute bottom-3 left-1/2 z-10 w-[min(94%,680px)] -translate-x-1/2 rounded-2xl border border-slate-200/90 bg-white/94 px-3.5 py-2.5 shadow-lg backdrop-blur-md",children:labJSXs("div",{className:"flex flex-wrap items-center gap-2.5",children:[labJSXs("button",{type:"button",onClick:x,className:"inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800",children:[A?labJSX(oM,{className:"h-3.5 w-3.5"}):labJSX(iM,{className:"h-3.5 w-3.5"}),A?"Pause":q>=.99?"Replay":"Simulate"]}),labJSXs("button",{type:"button",onClick:s,className:"inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100",title:"Reset time to start",children:[labJSX(ki,{className:"h-3.5 w-3.5"}),"Reset"]}),labJSXs("div",{className:"flex min-w-[140px] flex-1 items-center gap-2",children:[labJSX("input",{type:"range",min:0,max:1e3,value:Math.round(q*1e3),onChange:p=>i(Number(p.target.value)/1e3),"aria-label":"Simulation timeline",className:"h-1.5 w-full cursor-pointer accent-amber-500"}),labJSX("span",{className:"w-16 shrink-0 text-right font-mono text-xs font-bold text-slate-800 tabular-nums",children:c})]}),labJSXs("button",{type:"button",onClick:n,className:"rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100",title:"Playback speed",children:[k,"×"]})]})})}const mx=[{id:"ch1_tropisms",title:"1. Auxins & Tropisms",titleYue:"1. 生長素與向性",notesRef:"P.15",scriptYue:`歡迎嚟到第十五課，生長素互動實驗室。首先，生長素係一種植物激素。佢哋主要喺根同莖嘅頂端分生組織產生，然後擴散到伸長區，透過促進細胞伸長，嚟帶動初生生長。
 
 跟住睇三種向性：
 第一，向光性：莖係正向光性，會向住光生長，目的係最大化光合作用。根係負向光性，背住光生長，因為泥土入面冇光，咁樣可以提供錨地作用，增加向泥土深處生長嘅機會，吸收更多水分同營養素。
@@ -5391,55 +5378,68 @@ const GrowthLab=(()=>{
     Instances:fN,Object:XA,Sun:sa,Sky:Zg};
   const {Vec,Color}=THREE, pi=Math.PI;
   const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
-  const options={
-    even:"Even light",left:"Light from left",right:"Light from right",dark:"Darkness",
-    gravity:"Horizontal start · gravity",wetL:"Moisture on left",wetR:"Moisture on right",
-    high:"High auxin on both sides",cap:"Covered tip · left light",cut:"Tip removed · left light",
-    mica:"Full mica barrier",agar:"Tip on agar · left light",current:"Classic setup",collar:"Opaque collar",
-    agar_only:"Agar without tip",mica_left:"Mica on left",tip_left:"Tip on left",tip_right:"Tip on right"
-  };
+  // A trial is [organ, condition, optional Classic Lab configuration].
+  // Keep illumination separate from the apparatus, just as in Classic Lab.
+  const extra={gravity:"Horizontal start · gravity",wetL:"Moisture on left",wetR:"Moisture on right",high:"High auxin on both sides"};
+  const options={even:"Even light",left:"Light from left",right:"Light from right",dark:"Darkness",...extra,current:"Classic setup",custom:"Custom setup"};
   const presets={classic:[["shoot","current"],["shoot","left"]],roots:[["root","even"],["root","left"]],opposites:[["root","left"],["shoot","left"]],
     gravity:[["root","gravity"],["shoot","gravity"]],water:[["root","wetL"],["root","wetR"]]};
-  const choices=organ=>Object.keys(options).filter(id=>organ==="root"?["even","left","right","dark","gravity","wetL","wetR","high"].includes(id):!["wetL","wetR","high"].includes(id));
-  function shootConfig(id,classic){
+  const specialIds=organ=>organ==="root"?Object.keys(extra):["gravity"];
+  const namedSetup=(organ,item)=>organ==="root"?({intact:"Intact root",collar:"Light-Proof Collar on Root"})[item.id]||item.title:item.title;
+  const lightId=q=>q.dark?"dark":q.lightDirection==="overhead"?"even":q.lightDirection;
+  function configFor([organ,id,cfg],classic=le){
+    if(cfg)return cfg;
     if(id==="current")return classic;
-    const preset=({cap:"cap",cut:"decapitated",mica:"mica_full",agar:"tip_on_agar"})[id]||id;
-    const setup=ti.find(item=>item.id===preset)||ti[0];
-    const lightDirection=["left","cap","cut","agar","collar"].includes(id)?"left":id==="right"?"right":"overhead";
-    return {...le,...setup.config,lightDirection,horizontal:id==="gravity",dark:id==="dark"};
+    return {...le,lightDirection:id==="left"||id==="right"?id:"overhead",dark:id==="dark",horizontal:id==="gravity"};
   }
-  function experiment([organ,id],classic=le){
-    if(organ==="shoot"&&id!=="gravity"&&id!=="dark"){
-      const result=shootOutcome(shootConfig(id,classic));
-      return {id,title:result.summaryTitle,note:result.ch15Verdict};
-    }
+  function asTrial(organ,cfg){
+    const match=ti.find(item=>Object.keys(item.config).every(key=>item.config[key]===cfg[key]));
+    return [organ,match?.id==="intact"?lightId(cfg):match?.id||"custom",cfg];
+  }
+  function trialName(setup,classic){
+    const [organ,id]=setup,cfg=configFor(setup,classic);
+    const item=ti.find(item=>item.id===id);
+    if(!item&&id!=="custom"&&id!=="current")return labText(options[id]);
+    return labText(item?namedSetup(organ,item):options[id])+" · "+labText(options[lightId(cfg)]);
+  }
+  function experiment(setup,classic=le){
+    const [organ,id]=setup, cfg=configFor(setup,classic);
     const root=organ==="root",horizontal=id==="gravity",wet=id==="wetL"||id==="wetR";
-    const light=["left","cap","cut","agar"].includes(id)?-1:id==="right"?1:0;
-    const blocked=id==="cut"||id==="mica",steady=blocked||id==="cap";
-    const toward=wet?(id==="wetL"?-1:1):steady?0:light*(root?-1:1);
-    const bend=horizontal?(root?-1:1)*1.4:toward*(root?1:-1)*1.03;
-    const growth=blocked?0:id==="high"?.15:1.33;
-    const rich=wet||!bend?0:root?Math.sign(bend):-Math.sign(bend);
-    const direction=toward>0?"right":"left";
-    let title="Straight growth",note="Both sides elongate equally under even light.";
-    if(horizontal){
-      title=root?"Bends down":"Bends up";
-      note=root?"More auxin on the lower side slows elongation there. The upper side grows faster.":"More auxin on the lower side speeds up elongation there. The shoot turns upwards.";
-    }else if(wet){
-      title="Bends "+direction+" towards water";
-      note="The two sides elongate unequally in response to the moisture gradient.";
-    }else if(id==="high"){
-      title="Slower, straight growth";note="High auxin inhibits elongation on both sides of this root.";
-    }else if(id==="cap"){
-      note="The cover shields the shoot tip from light. Auxin stays evenly distributed.";
-    }else if(blocked){
-      title="No tip-driven growth";note=id==="cut"?"Removing the shoot tip removes the source of auxin in this experiment.":"Mica blocks auxin from moving from the shoot tip into the elongation zone.";
+    if(horizontal)return {root,id,horizontal,light:0,growth:1.33,rich:root?-1:1,bend:root?-1.4:1.4,
+      title:root?"Bends down":"Bends up",
+      note:root?"More auxin on the lower side slows elongation there. The upper side grows faster.":"More auxin on the lower side speeds up elongation there. The shoot turns upwards."};
+    if(wet)return {root,id,wet,light:0,growth:1.33,bend:id==="wetL"?-1.03:1.03,rich:0,
+      title:id==="wetL"?"Bends left towards water":"Bends right towards water",
+      note:"The two sides elongate unequally in response to the moisture gradient."};
+    if(id==="high")return {root,id,light:0,growth:.15,bend:0,rich:0,title:"Slower, straight growth",note:"High auxin inhibits elongation on both sides of this root."};
+    const light=cfg.lightDirection==="left"?-1:cfg.lightDirection==="right"?1:0;
+    const dark="Without a directional light cue, the two sides elongate equally in this model.";
+    if(!root){
+      const result=shootOutcome(cfg);
+      return {id,title:result.summaryTitle,note:id==="dark"?dark:result.ch15Verdict};
+    }
+    // Analogy only. Share the Classic apparatus, then apply the lesson's
+    // inhibitory root response to the side receiving more auxin.
+    const removed=cfg.tipMode==="removed",offset=cfg.tipMode==="left"?-1:cfg.tipMode==="right"?1:0;
+    const plate=cfg.micaMode==="left"?-1:cfg.micaMode==="right"?1:0;
+    const blocked=removed||cfg.micaMode==="full"||!!offset&&plate===offset;
+    const rich=blocked?0:plate?-plate:offset||(!cfg.hasCap?-light:0);
+    const bend=rich*1.03,growth=blocked?0:1.33;
+    let title="Straight growth",note=cfg.dark?dark:"Both sides elongate equally under even light.";
+    if(blocked){
+      title="No tip-driven growth";
+      note=removed?"The model removes the tip and stops its auxin supply.":"The mica barrier blocks the modelled auxin path.";
+    }else if(plate||offset){
+      title=rich===1?"Curves right":"Curves left";
+      note=rich===1?"More auxin reaches the right side, slowing elongation there.":"More auxin reaches the left side, slowing elongation there.";
+    }else if(cfg.hasCap){
+      note="In this model the opaque cap shields the tip. Both sides elongate equally.";
     }else if(light){
-      title="Bends "+direction+(root?", away from light":", towards light");
-      const side=light<0?"right":"left";
-      note=(id==="agar"?"Auxin passes through the agar. ":"")+"More auxin on the shaded "+side+" side "+(root?"slows":"speeds up")+" elongation there.";
-    }else if(id==="dark")note="Without a directional light cue, the two sides elongate equally in this model.";
-    return {root,id,horizontal,wet,light,blocked,bend,growth,rich,title,note};
+      title=light<0?"Bends right, away from light":"Bends left, away from light";
+      note="More auxin on the shaded "+(rich>0?"right":"left")+" side slows elongation there.";
+    }
+    if(cfg.hasAgar&&!blocked)note=labText("Auxin passes through agar.")+" "+labText(note);
+    return {root,id,light,cfg,blocked,removed,offset,plate,bend,growth,rich,title,note};
   }
   // Integrate the tangent along a fixed mature region, a growing arc, and a short rigid apex.
   // d is the distance before growth. Cell rows keep their identities throughout the run.
@@ -5504,6 +5504,7 @@ const GrowthLab=(()=>{
     const cover=mesh(new THREE.Cylinder(.45,.45,.68,28),mat(0x485361),apex);
     const barrier=mesh(new THREE.Box(1.18,.06,1.03,2,.025),mat(0x878e95),apex);
     const block=mesh(new THREE.Box(.92,.43,.92,2,.03),mat(0x8ce9ed,{transparent:true,opacity:.65}),apex);
+    const collar=mesh(new THREE.Cylinder(.43,.43,.54,32),mat(0x374151));
     const end=mesh(new THREE.Cylinder(.334,.334,.025,28),mat(0xacc86c),apex);
     // Continuous inner tissue beneath a mosaic of individually elongating epidermal cells.
     const core=new THREE.Geometry(),verts=new Float32Array((rows+1)*facets*3),idx=[];
@@ -5522,11 +5523,21 @@ const GrowthLab=(()=>{
       seed.children.slice(3).forEach(obj=>obj.visible=exp.root);
 
       apex.position.copy(tip.p);apex.rotation.z=tip.phi;
-      cover.visible=exp.id==="cap";cover.position.y=-.14;
-      barrier.visible=exp.id==="mica";barrier.position.y=-.015;
-      block.visible=exp.id==="agar";block.position.y=-.215;
-      end.visible=exp.id==="cut";cap.visible=!end.visible&&!cover.visible;
-      cap.position.y=block.visible?-.49:barrier.visible?-.12:-.055;
+      const cfg=exp.cfg||le;
+      const offset=(exp.offset||0)*.255;
+      block.visible=cfg.hasAgar;block.position.y=-.215;
+      barrier.visible=cfg.micaMode!=="none";
+      barrier.scale.x=exp.plate?.48:1;
+      barrier.position.set((exp.plate||0)*.273,block.visible?-.46:-.026,0);
+      const baseY=-(block.visible?.43:0)-(barrier.visible?.06:0);
+      end.visible=!!exp.removed;
+      cover.visible=cfg.hasCap&&!end.visible;
+      cover.position.set(offset,baseY-.18,0);
+      cap.visible=!end.visible&&!cover.visible;
+      cap.position.set(offset,baseY-.055,0);
+      collar.visible=cfg.hasCollar;
+      const neck=frame(4.87);
+      collar.position.copy(neck.p);collar.rotation.z=neck.phi;
       cap.scale.y=exp.root?.372:.46;
       cap.material.color.set(exp.root?0xd9974d:0x8abb46);
       skin.material.color.set(exp.root?0xa37b4b:0x356f3f);
@@ -5573,7 +5584,7 @@ const GrowthLab=(()=>{
     function draw(data){
       state=data;
       const {setup,t,view,labels,arrows,dots}=data,exp=experiment(setup),frame=centreline(exp,t);
-      density.display(dots&&!exp.wet&&!exp.horizontal&&!exp.blocked&&exp.id!=="high",exp.id==="cap"?0:exp.light);
+      density.display(dots&&!exp.wet&&!exp.horizontal&&!exp.blocked&&!exp.offset&&!exp.plate&&exp.id!=="high",exp.cfg?.hasCap?0:exp.light);
       const width=host.clientWidth,height=host.clientHeight;
       if(!width||!height)return;
       if(w!==width||h!==height){
@@ -5581,12 +5592,12 @@ const GrowthLab=(()=>{
         renderer.setPixelRatio(pixel);renderer.setSize(w,h,false);
         for(const c of [back,overlay]){c.width=w*pixel;c.height=h*pixel;c.getContext("2d").setTransform(pixel,0,0,pixel,0,0)}
       }
-      const size=Math.max(9.52, (exp.horizontal?9.2:6.6)*h/w)/view.zoom;
+      const size=Math.max(exp.cfg?.hasAgar?10.35:9.52, (exp.horizontal?9.2:6.6)*h/w)/view.zoom;
       cam.top=size/2;cam.bottom=-cam.top;cam.right=size*w/h/2;cam.left=-cam.right;
       const {yaw,pitch}=view;
       cam.position.set(17*Math.sin(yaw)*Math.cos(pitch),17*Math.sin(pitch),17*Math.cos(yaw)*Math.cos(pitch));
       cam.lookAt(0,0,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
-      const id=setup.join(":");
+      const id=JSON.stringify(setup);
       if(prior!==id||lastT!==t)grow(exp,t,frame,prior!==id);
       prior=id;lastT=t;
       renderer.render(scene,cam);
@@ -5679,22 +5690,25 @@ const GrowthLab=(()=>{
     }
     if(arrows&&!exp.wet&&!exp.blocked){
       for(const side of [-1,1]){
+        if(side===exp.plate||exp.offset&&side!==exp.offset)continue;
         const rich=exp.rich===side,amount=exp.id==="high"?1:exp.rich?(rich?1:.2):.56;
         const offset=side*.19;
         const route=(start,finish)=>Array.from({length:13},(_,i)=>at(start+(finish-start)*i/12,offset,.17));
-        arrow(ink,route(exp.id==="agar"?5.83:5.14,4.12),gold,(1.35+3.85*amount)*scale);
+        arrow(ink,route(exp.cfg?.hasAgar?5.73:5.14,4.12),gold,(1.35+3.85*amount)*scale);
         arrow(ink,route(3.86,2.29),gold,(1.35+3.85*amount)*scale);
       }
     }
     flux.begin(ink,clamp(scale*1.95,1.23,2.25));
-    if(dots&&!exp.wet){
+    if(dots&&!exp.wet&&!exp.blocked){
       for(const side of [-1,1]){
-        const isShaded=exp.light&&side===exp.rich;
-        const n=exp.id==="high"?35:exp.horizontal?(side===exp.rich?30:10):lightDots(exp.light)[side>0?1:0];
+        if(side===exp.plate||exp.offset&&side!==exp.offset)continue;
+        const isShaded=exp.light&&side===exp.rich&&!exp.offset&&!exp.plate;
+        const n=exp.id==="high"?35:exp.horizontal?(side===exp.rich?30:10):lightDots(-exp.rich)[side>0?1:0];
         flux.stream((u,wave)=>{
           const v=isShaded?Math.max(0,(u-.085)/.915):u;
           const a=isShaded?Math.min(1,u/.085):1;
-          const d=5.35-3.34*v+.12*(1-a);
+          const start=exp.offset||exp.plate||exp.cfg?.hasAgar?5.29:5.35;
+          const d=start-(start-2.01)*v+(start===5.35?.12*(1-a):0);
           // Use the root's own taper and its ellipsoidal cap, with room
           // for a device pixel on the smallest comparison viewport.
           const tissue=d<=5.32?radius(d):.346*Math.sqrt(Math.max(0,1-((d-5.375)/.372)**2));
@@ -5716,15 +5730,15 @@ const GrowthLab=(()=>{
       const e=at(3.1);
       if(compact&&w>160)tag("Elongation",e[0]-away*w*.32,e[1]-direction*h*.14,teal,at(3.1,-away*direction*.33));
       if(!compact)tag("Elongation zone",e[0]-away*w*.29,e[1]-direction*h*.09,teal,at(3.1,-away*direction*.33));
-      const name=exp.id==="cut"?"Cut end":exp.id==="cap"?"Opaque cap":exp.root?"Root cap":"Shoot tip";
-      if(!compact||w>160)tag(name,end[0]+(end[0]>w/2?-1:1)*w*.28,end[1]+direction*24,"#ffe5ad",at(exp.id==="cut"?5.32:5.51));
+      const name=exp.cfg?.micaMode&&exp.cfg.micaMode!=="none"?"Mica plate":exp.cfg?.hasAgar?"Agar Block":exp.removed?"Cut end":exp.cfg?.hasCap?"Opaque cap":exp.root?"Root cap":"Shoot tip";
+      if(!compact||w>160)tag(name,end[0]+(end[0]>w/2?-1:1)*w*.28,end[1]+direction*24,"#ffe5ad",at(exp.removed?5.32:5.51));
     }
   }
 
   const front={yaw:0,pitch:.035,zoom:1};
   function Viewport({setup,t,view,setView,labels,arrows,dots=true,classicConfig}){
     const shoot=setup[0]==="shoot";
-    const cfg=CA.useMemo(()=>shoot?shootConfig(setup[1],classicConfig):null,[shoot,setup[1],classicConfig]);
+    const cfg=CA.useMemo(()=>shoot?configFor(setup,classicConfig):null,[shoot,setup,classicConfig]);
     const ref=useRef(null),specimen=useRef(null),drag=useRef(null);
     useLayoutEffect(()=>{
       if(shoot)return;
@@ -5735,8 +5749,8 @@ const GrowthLab=(()=>{
     useLayoutEffect(()=>specimen.current?.draw({setup,t,view,labels,arrows,dots}),[setup,t,view,labels,arrows,dots,labLanguage]);
     const snap=(yaw,pitch,zoom)=>setView({yaw:clamp(yaw,-1.13,1.13),pitch:clamp(pitch,-.94,.94),zoom:clamp(zoom,.72,1.65)});
     const exp=experiment(setup,classicConfig);
-    return el("div",{ref,className:"specimen-stage"+(exp.id==="dark"?" dark-room":""),
-      tabIndex:0,role:"img","aria-label":setup[0]+", "+options[setup[1]]+". "+exp.title+". Use arrow keys to rotate and plus or minus to zoom.",
+    return el("div",{ref,className:"specimen-stage"+(configFor(setup,classicConfig).dark?" dark-room":""),
+      tabIndex:0,role:"img","aria-label":labText(organName(setup[0]))+", "+trialName(setup,classicConfig)+". "+labText(exp.title)+". Use arrow keys to rotate and plus or minus to zoom.",
       onPointerDown:e=>{if(e.button!==0)return;e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,view}},
       onPointerMove:e=>{if(!drag.current)return;const d=drag.current;snap(d.view.yaw-(e.clientX-d.x)*.009,d.view.pitch+(e.clientY-d.y)*.008,d.view.zoom)},
       onLostPointerCapture:()=>drag.current=null,onDoubleClick:()=>setView(front),
@@ -5751,59 +5765,84 @@ const GrowthLab=(()=>{
        cameraPreset:"macro",presetVersion:0,linked:{view,arrows,dots,labels}}):null);
   }
   const tours={pairIntro:[["root","even"],["shoot","even"]],pairLight:presets.opposites,pairGravity:presets.gravity,pairWater:presets.water};
-  const lightChoices=["even","left","right","dark"];
-  const rootChoices=[
-    ["Gravity & moisture",[["gravity","Gravity"],["wetL","Water"],["wetR","Water"]]],
-    ["Auxin concentration",[["high","Auxin"]]]
-  ];
-  const shootChoices=[
-    ["Classic Lab",[["current","Current"],["gravity","Gravity"]]],
-    ["Tip & Light-Proof",[["cap","P.17"],["cut","P.17"],["collar","P.17"]]],
-    ["Agar & Diffusion",[["agar","P.17"],["agar_only","P.17"]]],
-    ["Mica & Offset Tip",[["mica","P.19"],["mica_left","P.18"],["tip_left","P.17"],["tip_right","P.17"]]]
-  ];
-  const organName=organ=>organ==="root"?"Root":"Shoot";
   const letterFor=i=>i?"B":"A";
-  function ExperimentControls({setups,active,select,change,single}){
-    const [organ,id]=setups[active];
-    const chooseCondition=next=>change(active,[organ,next]);
-    const chooseOrgan=next=>change(active,[next,choices(next).includes(id)?id:"left"]);
-    const button=(key,label,selected,action,className)=>el("button",{
-      type:"button",key,onClick:action,"aria-pressed":selected,className},label);
-    const heading=organ==="root"?"Root experiments":"Shoot experiments";
-    return el("aside",{id:"growth-controls","data-organ":organ,className:"experiment-controls uni-scroll","aria-label":"Experiment controls"},
-      !single&&el("div",{className:"experiment-choice"},
-        el("div",{role:"group","aria-label":"Edit experiment",className:"experiment-targets"},
-          setups.map(([kind],i)=>button(i,labText("Experiment")+" "+letterFor(i),active===i,()=>select(i),"target-"+letterFor(i)))),
-        el("div",{role:"group","aria-label":"Organ "+letterFor(active),className:"organ-buttons"},
-          ["root","shoot"].map(kind=>button(kind,labText(organName(kind)),organ===kind,()=>chooseOrgan(kind),"organ-button")))),
-      el("section",{className:"light-controls"},
-        el("h2",null,el(sM,{className:"h-4 w-4 text-amber-600"}),"Light Source"),
-        el("div",{role:"group","aria-label":"Light Source",className:"light-buttons"},
-          lightChoices.map((key,i)=>button(key,labText(["Even light","Left Light","Right Light","Darkness"][i]),
-            id===key,()=>chooseCondition(key),"light-option")))),
-      el("section",{className:"experiment-list"},
-        el("div",{className:"experiment-title"},
-          el("h2",null,el(xM,{className:"h-3.5 w-3.5 text-amber-600"}),heading),
-          el("button",{type:"button",className:"reset-condition",onClick:()=>chooseCondition("even"),title:"Reset to even light"},
-            el(ki,{className:"h-3 w-3"}),"Reset")),
-        (organ==="root"?rootChoices:shootChoices).map(([title,items])=>
-          el("div",{className:"condition-group",key:title},
-            el("h3",null,title),
-            el("div",{className:"condition-items"},items.map(([key,badge])=>
-              el("button",{key,type:"button",className:"condition-option","data-condition":key,"aria-pressed":id===key,
-                onClick:()=>chooseCondition(key)},
-                el("span",null,options[key]),el("small",{"aria-hidden":true},badge))))))),
-      el("p",{className:"condition-hint"},single?"Choose one condition, then run the simulation.":"Choose A or B to change one experiment at a time."));
+  const organName=organ=>organ==="root"?"Root":"Shoot";
+  const illumination=[...Km,{value:"dark",label:"Darkness"}];
+  function trialActions(setup,classic,commit){
+    const [organ,id]=setup,config=configFor(setup,classic);
+    const special=Object.hasOwn(extra,id);
+    const active=special?id:asTrial(organ,config)[1];
+    const preset=["even","left","right","dark"].includes(active)?"intact":active;
+    function update(patch){
+      const next={...config,horizontal:false,...patch};
+      if(patch.lightDirection){
+        next.dark=patch.lightDirection==="dark";
+        if(next.dark)next.lightDirection="overhead";
+      }
+      commit(asTrial(organ,next));
+    }
+    function apply(key){
+      if(Object.hasOwn(extra,key))return commit([organ,key]);
+      if(key==="current")return commit(asTrial(organ,{...classic}));
+      update(ti.find(item=>item.id===key).config);
+    }
+    function switchOrgan(target){
+      if(target===organ)return;
+      if(special)return commit([target,id==="gravity"?id:"even"]);
+      commit(asTrial(target,{...config}));
+    }
+    return {config,special,preset,apply,update,switchOrgan};
   }
-  function Pair({classicConfig,single,tour,progress,listenToTrial,controlsOpen,setControlsOpen}){
+  function DirectControls({index,setup,classic,commit,editing,edit,loadRoot}){
+    const letter=letterFor(index),[organ]=setup;
+    const {config,special,preset,apply,update,switchOrgan}=trialActions(setup,classic,commit);
+    const quick=(key,title,selected,onClick)=>el("button",{type:"button",key,"aria-pressed":selected,onClick},title);
+    return el("div",{className:"trial-selectors"},
+      el("div",{className:"trial-heading"},
+        el("b",null,letter),
+        el("div",{className:"trial-organ",role:"group","aria-label":"Organ "+letter},
+          ["root","shoot"].map(kind=>quick(kind,organName(kind),organ===kind,()=>switchOrgan(kind)))),
+        el("button",{className:"trial-edit",type:"button","aria-pressed":editing,onClick:edit},labText("Edit "+letter))),
+      el("select",{"aria-label":"Condition "+letter,value:preset,
+        onChange:e=>e.target.value==="savedRoot"?loadRoot():apply(e.target.value)},
+        preset==="custom"&&el("option",{value:"custom",disabled:true},"Custom setup"),
+        ti.map(item=>el("option",{key:item.id,value:item.id},namedSetup(organ,item))),
+        el("option",{value:organ==="root"?"savedRoot":"current"},organ==="root"?"Use my root setup":"Use my shoot setup"),
+        specialIds(organ).map(key=>el("option",{key,value:key},options[key]))),
+      el("div",{className:"trial-light",role:"group","aria-label":labText("Light Source")+" "+letter},
+        illumination.map(({value},i)=>quick(value,["Overhead","Left","Right","Dark"][i],
+          !special&&(config.dark?"dark":config.lightDirection)===value,()=>update({lightDirection:value})))));
+  }
+  function ExperimentControls({setups,active,select,change,single,classic,openSplit,openRadio}){
+    const setup=setups[active],[organ,id]=setup;
+    const {config,special,preset,apply,update}=trialActions(setup,classic,next=>change(active,next));
+    const root=organ==="root";
+    const additional=el("div",{className:"other-trials"},
+      el("div",{className:"mb-1.5 text-[11px] font-semibold text-slate-500"},root?"Root experiments":"Gravity"),
+      specialIds(organ).map(key=>el("button",{key,type:"button","data-condition":key,"aria-pressed":id===key,onClick:()=>apply(key)},options[key])),
+      el("button",{type:"button","aria-pressed":!special&&!!config.dark,onClick:()=>update({lightDirection:"dark"})},"Darkness"));
+    return el("div",{id:"growth-controls","data-organ":organ},
+      el("div",{className:"trial-tabs"+(single?" root-return":""),role:"group","aria-label":"Experiment controls"},
+        el("button",{type:"button",className:"back-models",onClick:e=>e.currentTarget.closest(".growth-workspace").scrollTo(0,0)},single?"Back to root":"Back to models"),
+        !single&&setups.map(([kind],i)=>el("button",{type:"button",key:i,onClick:()=>select(i),"aria-pressed":active===i},
+          labText("Experiment")+" "+letterFor(i)+" · "+labText(organName(kind))))),
+      el(pm,{labMode:"classic",config:config.dark||special?{...config,lightDirection:null}:config,
+        activePresetId:preset,onApplyPreset:apply,onUpdateConfig:update,onOpenSplitAgar:openSplit,onOpenRadioactive:openRadio,
+        onReset:()=>change(active,[organ,"even"]),root,additional,
+        context:root?el("p",{className:"root-analogy"},"Tip, agar and mica treatments are model predictions based on the shoot experiments."):null}));
+  }
+  function Pair({classicConfig,single,tour,progress,listenToTrial,controlsOpen,setControlsOpen,openSplit,openRadio,comparison,choose,savedRoot,saveRoot}){
     const [active,select]=useState(0);
+    const setups=single?[savedRoot]:comparison;
     function edit(i){
       select(i);setControlsOpen(true);
-      if(matchMedia("(max-width:960px)").matches)
-        requestAnimationFrame(()=>document.getElementById("growth-controls")?.scrollIntoView({block:"nearest"}));
+      requestAnimationFrame(()=>{
+        const controls=document.getElementById("growth-controls");
+        if(matchMedia("(max-width:960px)").matches)controls?.scrollIntoView({block:"start"});
+        else controls?.querySelector("aside")?.scrollTo(0,0);
+      });
     }
-    const [setups,choose]=useState(presets.roots),[t,time]=useState(0),[running,play]=useState(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const [t,time]=useState(()=>matchMedia("(prefers-reduced-motion: reduce)").matches?1:0),[running,play]=useState(!matchMedia("(prefers-reduced-motion: reduce)").matches);
     const [view,camera]=useState(front),[labels,mark]=useState(true),[arrows,show]=useState(true),[dots,spot]=useState(true),[speed,rate]=useState(1);
     const track=useRef(t);track.current=t;
     useEffect(()=>{
@@ -5818,22 +5857,21 @@ const GrowthLab=(()=>{
       frame=requestAnimationFrame(tick);return ()=>cancelAnimationFrame(frame);
     },[running,speed,tour]);
     function change(i,newPair){
-      choose(current=>current.map((val,k)=>k===i?newPair:val));
+      select(i);
+      if(single)saveRoot(newPair);
+      else choose(current=>current.map((val,k)=>k===i?newPair:val));
+      if(!running&&t===0)time(1);
     }
     const control=(text,onClick,attrs={})=>el("button",{type:"button",onClick,...attrs},text);
     const preset=(id,text)=>control(text,()=>{choose(presets[id]);camera(front);play(false);time(1)},
        {"aria-pressed":JSON.stringify(setups)===JSON.stringify(presets[id])});
-    const panel=([organ,id],i)=>{
-      const letter=letterFor(i),exp=experiment([organ,id],classicConfig);
+    const panel=(trial,i)=>{
+      const [organ]=trial;
+      const letter=letterFor(i),exp=experiment(trial,classicConfig);
       const editing=!single&&controlsOpen&&active===i;
       return el("section",{key:letter,className:"comparison-panel"+(editing?" is-target":""),"aria-label":"Experiment "+letter},
-        !single&&el("button",{type:"button",className:"setup-bar",onClick:()=>edit(i),
-            "aria-pressed":editing,"aria-controls":controlsOpen?"growth-controls":undefined,title:"Edit "+letter},
-          el("b",null,letter),
-          el("span",{className:"setup-label"},el("strong",null,organName(organ)),el("span",null,options[id])),
-          el("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
-            el("path",{d:"M4 7h6m5 0h5M4 17h2m5 0h9"}),
-            el("circle",{cx:12.5,cy:7,r:2.5}),el("circle",{cx:8.5,cy:17,r:2.5}))),
+        !single&&el(DirectControls,{index:i,setup:setups[i],classic:classicConfig,editing,edit:()=>edit(i),
+          commit:next=>change(i,next),loadRoot:()=>change(i,savedRoot)}),
         el(Viewport,{key:organ,classicConfig,setup:setups[i],t,view,setView:camera,labels,arrows,dots}),
         el("div",{className:"comparison-result"},
           el("h3",null,exp.title),el("p",null,exp.note)));
@@ -5842,13 +5880,13 @@ const GrowthLab=(()=>{
       el("section",{className:"comparison-panel",key:i},
         el("strong",null,labText(setup[0]==="root"?"Root · 根":"Shoot · 莖")," · ",labText(options[setup[1]])),
         el(Viewport,{key:setup[0],setup,t:progress,view,setView:camera,labels:true,arrows:true,dots:true}))));
-    const visible=single?setups.slice(0,1):setups;
+    const visible=setups;
     const onlyWater=visible.every(s=>s[1].startsWith("wet"));
     const hasWater=visible.some(s=>s[1].startsWith("wet"));
     return el("div",{className:"growth-workspace"},
       el("section",{className:"growth-lab","aria-label":single?"3D Root":"Compare two plant growth conditions"},
       el("div",{className:"growth-tools"},
-        single?el("strong",null,labText("3D Root")+" · "+labText(options[setups[0][1]])):el("div",{className:"pair-presets"},preset("classic","Classic pair"),preset("roots","Two roots"),preset("opposites","Root vs shoot"),preset("gravity","Gravity"),preset("water","Water")),
+        single?el("strong",null,labText("3D Root")+" · "+trialName(setups[0],classicConfig)):el("div",{className:"pair-presets"},control("My setups",()=>{choose([savedRoot,asTrial("shoot",classicConfig)]);camera(front);play(false);time(1)}),preset("classic","Classic pair"),preset("roots","Two roots"),preset("opposites","Root vs shoot"),preset("gravity","Gravity"),preset("water","Water")),
         el("div",{className:"view-tools"},
           control(labLanguage==="yue"?"▶ 比較導覽":"▶ Listen to tour",()=>{
             const ids=visible.map(pair=>pair[1]);
@@ -5870,14 +5908,14 @@ const GrowthLab=(()=>{
       el("div",{className:"growth-note"},
         el("span",null,onlyWater?"Water gradients are shown without an auxin gradient.":dots?(hasWater?"Pink dots indicate auxin concentration. The moisture model omits auxin.":"More dots show higher auxin concentration. Counts are illustrative."):arrows?"Thicker arrows show more auxin in the simplified Chapter 15 model.":"The two models share one growth timeline."),
         el("span",null,single?"Drag to rotate the root.":"Drag either model to rotate both. Growth is illustrative."))),
-      controlsOpen&&el(ExperimentControls,{setups,active,select,change,single}));
+      controlsOpen&&el(ExperimentControls,{setups,active,select,change,single,classic:classicConfig,openSplit,openRadio}));
   }
   function Guided({scene,t}){
     const [view,camera]=useState(front);
     const id=scene==="root"?"left":scene==="water"?"wetR":"gravity";
     return el("div",{className:"root-guide"},el(Viewport,{setup:["root",id],t,view,setView:camera,labels:true,arrows:true}));
   }
-  return {Pair,Guided};
+  return {Pair,Guided,namedSetup};
 })();
 
 function Fm(){const languageButtons=useLabLanguage(CA);
@@ -5895,10 +5933,12 @@ function Fm(){const languageButtons=useLabLanguage(CA);
    g(true);
  }
 
- const [rootMode,setRootMode]=CA.useState(false);
+ const [rootMode,setRootMode]=CA.useState(location.hash==="#roots");
+ const [savedRoot,saveRoot]=CA.useState(["root","even"]);
+ const [comparison,choose]=CA.useState([["root","even"],["root","left"]]);
  const [controlsOpen,setControlsOpen]=CA.useState(true);
  const [guidedRoot,setGuidedRoot]=CA.useState(null);
- const[t,q]=CA.useState(location.hash==="#compare"?"compare":"classic"),[A,k]=CA.useState(le),[x,i]=CA.useState(aM),[s,n]=CA.useState(Ni),[a,r]=CA.useState("intact"),[I,E]=CA.useState("macro"),[l,c]=CA.useState(0),[p,C]=CA.useState(window.innerWidth>=960),[Q,K]=CA.useState(!1),[G,g]=CA.useState(!1),[h,H]=CA.useState(0),[d,y]=CA.useState(!1),[Y,B]=CA.useState(1),m=X=>{y(!1),H(0),q(X),X==="splitAgar"?i(J=>({...J,stage:"collection"})):X==="radioactive"&&n(Ni)},D=X=>{const J=ti.find(w=>w.id===X);J&&(r(X),k(w=>({...w,...J.config})))},_=X=>{k(J=>{const w={...J,...X},Mq=ti.find(iq=>(iq.config.tipMode??J.tipMode)===w.tipMode&&(iq.config.hasAgar??J.hasAgar)===w.hasAgar&&(iq.config.hasCap??J.hasCap)===w.hasCap&&(iq.config.hasCollar??J.hasCollar)===w.hasCollar&&(iq.config.micaMode??J.micaMode)===w.micaMode);return r(Mq?Mq.id:null),w})},v=(X,J)=>{i(w=>({...w,...X})),J==="collection"?(y(!1),H(.32)):J==="bioassay"&&(y(!1),H(1))},$=X=>{E(X),c(J=>J+1)},eq=()=>{y(!1),H(0),t==="splitAgar"?i(aM):t==="radioactive"?n(Ni):(k(le),r("intact"),$("macro"))},kq=()=>{d?y(!1):(h>=.99&&H(0),y(!0))},Iq=X=>{y(!1),H(X),t==="splitAgar"&&i(J=>({...J,stage:X<.45?"collection":"bioassay"}))},z=X=>{y(!1),H(0),q("splitAgar"),i({variant:X,stage:"collection"})},O=(X,J)=>{n(w=>({...w,...X})),typeof J=="number"&&(y(!1),H(J))},b=()=>{y(!1),H(0),q("radioactive"),n(Ni)},
+ const[t,q]=CA.useState(({ "#compare":"compare","#splitAgar":"splitAgar","#radioactive":"radioactive" })[location.hash]||"classic"),[A,k]=CA.useState(le),[x,i]=CA.useState(aM),[s,n]=CA.useState(Ni),[a,r]=CA.useState("intact"),[I,E]=CA.useState("macro"),[l,c]=CA.useState(0),[p,C]=CA.useState(window.innerWidth>=960||!["#splitAgar","#radioactive"].includes(location.hash)),[Q,K]=CA.useState(!1),[G,g]=CA.useState(!1),[h,H]=CA.useState(0),[d,y]=CA.useState(!1),[Y,B]=CA.useState(1),m=X=>{y(!1),H(0),q(X),X==="splitAgar"?i(J=>({...J,stage:"collection"})):X==="radioactive"&&n(Ni)},D=X=>{const J=ti.find(w=>w.id===X);J&&(r(X),k(w=>({...w,...J.config})))},_=X=>{k(J=>{const w={...J,...X},Mq=ti.find(iq=>(iq.config.tipMode??J.tipMode)===w.tipMode&&(iq.config.hasAgar??J.hasAgar)===w.hasAgar&&(iq.config.hasCap??J.hasCap)===w.hasCap&&(iq.config.hasCollar??J.hasCollar)===w.hasCollar&&(iq.config.micaMode??J.micaMode)===w.micaMode);return r(Mq?Mq.id:null),w})},v=(X,J)=>{i(w=>({...w,...X})),J==="collection"?(y(!1),H(.32)):J==="bioassay"&&(y(!1),H(1))},$=X=>{E(X),c(J=>J+1)},eq=()=>{y(!1),H(0),t==="splitAgar"?i(aM):t==="radioactive"?n(Ni):(k(le),r("intact"),$("macro"))},kq=()=>{d?y(!1):(h>=.99&&H(0),y(!0))},Iq=X=>{y(!1),H(X),t==="splitAgar"&&i(J=>({...J,stage:X<.45?"collection":"bioassay"}))},z=X=>{y(!1),H(0),q("splitAgar"),i({variant:X,stage:"collection"})},O=(X,J)=>{n(w=>({...w,...X})),typeof J=="number"&&(y(!1),H(J))},b=()=>{y(!1),H(0),q("radioactive"),n(Ni)},
 f=(scene,progress,focus,view,changed)=>{
     y(false); H(progress);
     if(!changed)return;
@@ -5919,12 +5959,23 @@ f=(scene,progress,focus,view,changed)=>{
       $("macro");
     }
   }
-,T=()=>{y(!1),H(0),t==="splitAgar"&&i(X=>({...X,stage:"collection"}))};const tour=G&&guidedRoot?.startsWith("pair")?guidedRoot:null;const single=t==="classic"&&rootMode&&(!G||tour);return labJSXs("div",{className:"flex h-screen w-screen flex-col bg-slate-50 text-slate-900",children:[labJSXs("header",{className:"z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2",children:[labJSXs("div",{className:"flex flex-wrap items-center gap-3",children:[labJSXs("div",{className:"flex items-center gap-2",children:[labJSXs("span",{className:"inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-800",children:[labJSX(MK,{className:"h-3 w-3"}),"BIO · CH 15"]}),labJSX("h1",{className:"text-sm font-bold text-slate-900",children:"Auxin Interactive 3D Lab"})]}),labJSXs("div",{className:"flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5",children:[labJSX("button",{type:"button",onClick:()=>{g(false);setRootMode(false);m("classic")},className:`rounded-md px-2.5 py-1 text-xs font-semibold transition ${t==="classic"?"bg-slate-900 text-white shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:"Classic Lab (P.16–18)"}),labJSX("button",{type:"button",onClick:()=>{g(false);m("splitAgar")},className:`rounded-md px-2.5 py-1 text-xs font-semibold transition ${t==="splitAgar"?"bg-slate-900 text-white shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:"Split-Agar W/X/Y/Z (P.19)"}),labJSX("button",{type:"button",onClick:()=>{g(false);m("radioactive")},className:`rounded-md px-2.5 py-1 text-xs font-semibold transition ${t==="radioactive"?"bg-slate-900 text-white shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:"Radioactive Auxin (P.18)"}),
- labJSX("button",{type:"button",className:"root-entry","aria-pressed":t==="compare",onClick:()=>{g(false);m("compare")},children:"3D Roots & Compare"})]})]}),labJSXs("div",{className:"flex flex-wrap items-center gap-1.5",children:[languageButtons,t==="classic"&&!G&&labJSX("button",{type:"button",className:"root-entry",onClick:()=>{y(false);setRootMode(!rootMode)},children:single?"Shoot view":"Root view"}),t==="classic"&&!single&&labJSXs(P.Fragment,{children:[labJSXs("div",{className:"flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5",children:[labJSX(sK,{className:"mx-1.5 h-3.5 w-3.5 text-slate-400"}),mm.map(X=>{const J=I===X.id;return labJSX("button",{type:"button",onClick:()=>$(X.id),className:`rounded-md px-2.5 py-1 text-xs font-medium transition ${J?"bg-slate-900 text-white shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:X.label},X.id)})]}),labJSXs("button",{type:"button",onClick:()=>_({cutaway:!A.cutaway}),className:`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${A.cutaway?"border-emerald-700 bg-emerald-700 text-white":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX(KK,{className:"h-3.5 w-3.5"}),"Cutaway"]})]}),labJSXs("button",{type:"button",onClick:()=>{G?g(false):listenToTrial(false)},className:`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${G?"border-slate-900 bg-slate-900 text-white":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX(eM,{className:`h-3.5 w-3.5 ${G?"text-amber-300":"text-amber-600"}`}),"Voice Guide"]}),labJSXs("button",{type:"button",onClick:()=>{K(X=>{const J=!X;return J&&g(!1),J})},className:"inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50",children:[labJSX(tM,{className:"h-3.5 w-3.5 text-amber-600"}),"Ch 15 Notes"]}),(t==="compare"||single)&&!G&&labJSXs("button",{type:"button",onClick:()=>setControlsOpen(!controlsOpen),
+,T=()=>{y(!1),H(0),t==="splitAgar"&&i(X=>({...X,stage:"collection"}))};const tour=G&&guidedRoot?.startsWith("pair")?guidedRoot:null;const single=t==="classic"&&rootMode&&(!G||tour);return labJSXs("div",{className:"flex h-screen w-screen flex-col bg-slate-50 text-slate-900",children:[labJSXs("header",{className:"z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2",children:[labJSXs("div",{className:"flex flex-wrap items-center gap-3",children:[labJSXs("div",{className:"flex items-center gap-2",children:[labJSXs("span",{className:"inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-800",children:[labJSX(MK,{className:"h-3 w-3"}),"BIO · CH 15"]}),labJSX("h1",{className:"text-sm font-bold text-slate-900",children:"Auxin Interactive 3D Lab"})]}),labJSXs("div",{className:"flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5",children:[...[
+  ["classic",false,"Classic · Shoots","Classic Lab (P.16–18)"],
+  ["classic",true,"Classic · Roots","Root experiments"],
+  ["splitAgar",false,"Split Agar","Split-Agar W/X/Y/Z (P.19)"],
+  ["radioactive",false,"Radioactive Auxin","Radioactive Auxin (P.18)"],
+  ["compare",false,"Comparison","Compare two plant growth conditions"]
+ ].map(([mode,isRoot,label,title])=>labJSX("button",{type:"button",className:"root-entry",title,
+   "aria-pressed":mode===t&&(mode!=="classic"||isRoot===!!(single||G&&guidedRoot&&!tour)),
+   onClick:()=>{g(false);setRootMode(isRoot);m(mode);if(isRoot)setControlsOpen(true);
+      if(mode==="classic"&&!isRoot)C(true);
+      const hash=isRoot?"#roots":mode==="compare"?"#compare":mode==="classic"?"#shoots":"#"+mode;
+      history.replaceState(null,"",hash);
+   },children:label},label))]})]}),labJSXs("div",{className:"flex flex-wrap items-center gap-1.5",children:[languageButtons,t==="classic"&&!single&&labJSXs(P.Fragment,{children:[labJSXs("div",{className:"flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5",children:[labJSX(sK,{className:"mx-1.5 h-3.5 w-3.5 text-slate-400"}),mm.map(X=>{const J=I===X.id;return labJSX("button",{type:"button",onClick:()=>$(X.id),className:`rounded-md px-2.5 py-1 text-xs font-medium transition ${J?"bg-slate-900 text-white shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:X.label},X.id)})]}),labJSXs("button",{type:"button",onClick:()=>_({cutaway:!A.cutaway}),className:`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${A.cutaway?"border-emerald-700 bg-emerald-700 text-white":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX(KK,{className:"h-3.5 w-3.5"}),"Cutaway"]})]}),labJSXs("button",{type:"button",onClick:()=>{G?g(false):listenToTrial(false)},className:`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${G?"border-slate-900 bg-slate-900 text-white":"border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,children:[labJSX(eM,{className:`h-3.5 w-3.5 ${G?"text-amber-300":"text-amber-600"}`}),"Voice Guide"]}),labJSXs("button",{type:"button",onClick:()=>{K(X=>{const J=!X;return J&&g(!1),J})},className:"inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50",children:[labJSX(tM,{className:"h-3.5 w-3.5 text-amber-600"}),"Ch 15 Notes"]}),(t==="compare"||single)&&!G&&labJSXs("button",{type:"button",onClick:()=>setControlsOpen(!controlsOpen),
    className:"inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50",
    title:controlsOpen?"Hide Controls":"Show Controls","aria-expanded":controlsOpen,"aria-controls":controlsOpen?"growth-controls":undefined,
    children:[labJSX(controlsOpen?EK:cK,{className:"h-4 w-4"}),"Controls"]}),
-   t!=="compare"&&!single&&labJSX("button",{type:"button",onClick:()=>C(X=>!X),className:"inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-50",title:p?"Hide Controls":"Show Controls",children:p?labJSX(EK,{className:"h-4 w-4"}):labJSX(cK,{className:"h-4 w-4"})})]})]}),labJSXs("div",{className:"relative flex min-h-0 flex-1 overflow-hidden",children:[labJSX(gm,{launch,open:G,onClose:()=>g(!1),onSyncLabForChapter:f},launch.serial),labJSXs("main",{className:"relative flex-1 overflow-hidden",children:(t==="compare"||single)?labJSX(GrowthLab.Pair,{classicConfig:A,single,tour,progress:h,listenToTrial,controlsOpen,setControlsOpen},single?"root":"compare"):[
+   t!=="compare"&&!single&&labJSX("button",{type:"button","aria-expanded":p,onClick:()=>C(X=>!X),className:"inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50",title:p?"Hide Controls":"Show Controls",children:[p?labJSX(EK,{className:"h-4 w-4"}):labJSX(cK,{className:"h-4 w-4"}),"Controls"]})]})]}),labJSXs("div",{className:"relative flex min-h-0 flex-1 overflow-hidden",children:[labJSX(gm,{launch,open:G,onClose:()=>g(!1),onSyncLabForChapter:f},launch.serial),labJSXs("main",{className:"relative flex-1 overflow-hidden",children:(t==="compare"||single)?labJSX(GrowthLab.Pair,{classicConfig:A,single,tour,progress:h,listenToTrial,controlsOpen,setControlsOpen,openSplit:z,openRadio:b,comparison,choose,savedRoot,saveRoot},single?"root":"compare"):[
   G&&guidedRoot&&labJSX(GrowthLab.Guided,{scene:guidedRoot,t:h},guidedRoot),
   labJSX(cm,{key:t==="classic"?"shoot":labLanguage,labMode:t,config:A,splitConfig:x,radioConfig:s,progress:G&&guidedRoot?0:h,isPlaying:d,speed:Y,cameraPreset:I,presetVersion:l,onProgressTick:H,onPlaybackFinish:()=>y(!1)}),labJSX(hm,{labMode:t,progress:h,isPlaying:d,speed:Y,onTogglePlay:kq,onScrub:Iq,onResetTime:T,onToggleSpeed:()=>B(X=>X===1?2:1)})]}),t!=="compare"&&!single&&p&&labJSX("div",{className:"h-full w-80 shrink-0 lg:w-96",children:labJSX(pm,{labMode:t,config:A,splitConfig:x,radioConfig:s,progress:h,activePresetId:a,onApplyPreset:D,onUpdateConfig:_,onUpdateSplitConfig:v,onOpenSplitAgar:z,onUpdateRadioConfig:O,onOpenRadioactive:b,onReset:eq})})]}),labJSX(Cm,{open:Q,onClose:()=>K(!1)})]})}tK.createRoot(document.getElementById("root")).render(labJSX(CA.StrictMode,{children:labJSX(Fm,{})}))})();
 

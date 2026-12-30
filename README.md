@@ -14,11 +14,15 @@ For offline use, download the repository ZIP, extract it and open `index.html`. 
 
 ## Comparing growth in Chapter 15
 
-[Open 3D Roots & Compare](https://jy916-cloud.github.io/hkdse-biology-3d-labs/roots.html). Select **Experiment A** or **Experiment B** in the control panel, or click the heading above either model. Choose **Root** or **Shoot**, then click a light source or experiment button. **Controls** hides or shows the panel. On phones the panel sits below the models. For example, set the same light direction for a root and a shoot. Drag either specimen to turn both, or focus a specimen and use the arrow keys. Use **Reset view** to face both specimens forwards again.
+The five tabs are **Classic · Shoots**, **Classic · Roots**, **Split Agar**, **Radioactive Auxin** and **Comparison**. The two Classic tabs share the same controls for light, tip position, opaque covers, agar and mica. The root versions of the apparatus experiments are predictions in a simplified model, based on the shoot experiments.
 
-在控制面板選擇「實驗 A」或「實驗 B」，也可按模型上方的標題。選擇「根」或「莖」，再按光源或實驗按鈕。手機版的控制面板位於模型下方。
+[Open Comparison](https://jy916-cloud.github.io/hkdse-biology-3d-labs/roots.html). Choose **Root** or **Shoot**, a treatment and the light above each model. **Edit A** and **Edit B** open the full panel for that specimen. **My setups** brings in both Classic experiments. To compare two versions of one experiment, load the same Classic setup into each side, then change one variable. Gravity, moisture and high auxin run separately from the apparatus experiments. Selecting a light source returns to the light experiment. Both models share the timeline and camera.
 
-- **Classic pair** uses the same 3D shoot renderer as Classic Lab. Choose **Classic setup** in either shoot pane to use the current treatment. **Root view** in Classic Lab uses the same root as the comparison.
+依次選擇「經典實驗 · 莖」、「經典實驗 · 根」、「分隔瓊脂」、「放射性生長素」及「比較實驗」。兩個經典實驗共用相同的控制面板。根尖、瓊脂和雲母片的處理結果是根據莖部實驗推算的模型預測。
+
+在 A、B 模型上方分別選擇根或莖、實驗裝置和光源。「調整實驗 A／B」可開啟詳細面板。「我的裝置」可同時載入兩個經典實驗。也可在兩側載入同一裝置，再改變其中一個條件。重力、水分和高濃度生長素是獨立實驗，選擇光源會返回光照實驗。
+
+- **Classic pair** compares the current Classic shoot with an intact shoot under light from the left.
 - **Two roots** compares even illumination with one-sided light. Choose either light direction, darkness, a horizontal start, a moisture gradient or high auxin on both sides.
 - **Root vs shoot** shows the different growth responses to the same light. Shoot treatments also include a covered tip, a removed tip, agar and a mica barrier.
 - **Gravity** starts both organs horizontally. **Water** reverses the moisture gradient between the two roots.
