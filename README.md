@@ -22,6 +22,8 @@ For offline use, download the repository ZIP, extract it and open `index.html`. 
 - The slider controls the same fraction of the growth demonstration on both sides. **Reset** returns to the beginning. Pause, scrub or replay to follow the dots.
 - **Dots** and **Arrows** can be toggled separately. Denser pink dots indicate more auxin. The arrows show net movement. The cell sizes, bend angles, dot counts and times are illustrative.
 
+In the standard light comparison, 40 dots are divided between two streams. Even light gives 20 on each side. With one-sided light, 5 follow the lit side and 35 follow the shaded side, including dots crossing the tip towards it. Reversing the light swaps the streams. These counts exaggerate the contrast for visibility. They are not measured auxin ratios.
+
 ### How to interpret the model
 
 The one-sided light example follows the supplied Chapter 15 explanation. In this simplified model the shaded side has more auxin, which slows root elongation and promotes shoot elongation. Root responses vary with experimental conditions. Studies of [UV-B exposure](https://pmc.ncbi.nlm.nih.gov/articles/PMC4710705/) and [blue-light signalling](https://doi.org/10.1111/tpj.12298) illustrate why this diagram should be used within the lesson's assumptions.

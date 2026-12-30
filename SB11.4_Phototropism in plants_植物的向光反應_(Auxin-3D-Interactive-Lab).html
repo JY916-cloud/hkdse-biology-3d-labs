@@ -126,6 +126,18 @@ header:has(.root-entry) > div:first-child > div:nth-child(2){flex-wrap:wrap;max-
   .comparison-grid{flex-basis:350px}
   .growth-play{position:sticky;bottom:0}
 }
+.distribution-key{pointer-events:none;position:absolute;left:12px;right:12px;top:11px;display:flex;justify-content:space-between;gap:6px;z-index:2}
+.distribution-key[hidden]{display:none}
+.distribution-key span{position:relative;overflow:hidden;text-align:center;min-width:99px;padding:5px 9px 9px;border-radius:7px;color:#f7faff;background:#0a1c30e8;font:600 12px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.distribution-key span::after{content:"";position:absolute;left:6px;bottom:4px;right:6px;height:3px;background:linear-gradient(to right,#ff659a var(--share),#476076 var(--share));border-radius:3px}
+.distribution-key span.dense{color:#ffadc9}
+.flow-layer~.distribution-key{top:53px}
+@media(max-width:700px){
+ .distribution-key{left:4px;right:4px;top:5px;gap:3px}
+ .distribution-key span{min-width:0;flex:1;max-width:95px;font-size:10px;padding:4px 1px 9px}
+ .flow-layer~.distribution-key{top:48px}
+}
+@media(max-width:360px){.distribution-key span{font-size:9px}}
 .flow-key.dot-key{left:auto;right:10px;color:#ff9dbc}
 .flow-key.dot-key[aria-pressed=false]{color:white}
 .growth-lab .dots-toggle[aria-pressed=true]{background:#ffedf3;border-color:#edafc4;color:#ab1d53}
@@ -267,20 +279,53 @@ function useGuidedScenes(React, open, audioRef, chapter, language, applyScene) {
    Arrows describe net movement. Width indicates relative supply on each side. */
 /* Dot counts encode relative concentration, not measured numbers of molecules.
    Derive positions from simulation time so scrubbing, pause and narration agree. */
+// Counts are visual markers, deliberately exaggerated for the light comparison.
+// Never feed these counts back into the elongation or bending calculations.
+function lightDots(light){
+  return light<0?[5,35]:light>0?[35,5]:[20,20];
+}
+function dotKey(host){
+  const key=document.createElement("div");
+  key.className="distribution-key";key.hidden=true;
+  const boxes=["Left","Right"].map(name=>{
+    const box=document.createElement("span");
+    box.dataset.side=name;
+    key.append(box);return box;
+  });
+  host.append(key);
+  let last;
+  return {
+    display(visible,light){
+      if(!visible){key.hidden=true;return}
+      key.hidden=false;
+      if(last===light)return;
+      last=light;
+      const counts=lightDots(light);
+      boxes.forEach((box,i)=>{
+        const name=light?(counts[i]>20?"Shaded":"Lit"):box.dataset.side;
+        box.textContent=name+" · "+counts[i]+" dots";
+        box.style.setProperty("--share",counts[i]/40*100+"%");
+        box.classList.toggle("dense",counts[i]>20);
+      });
+      key.setAttribute("aria-label","Illustrative auxin dots. Left "+counts[0]+", right "+counts[1]+".");
+    },
+    remove(){key.remove()}
+  };
+}
 function auxinDot(ctx,xy,r,alpha=1){
   if(!xy||!Number.isFinite(xy[0])||!Number.isFinite(xy[1]))return;
   const [x,y]=xy;
   ctx.save();ctx.globalAlpha=alpha;
-  ctx.fillStyle="#ff487c";ctx.strokeStyle="#681641";ctx.lineWidth=Math.max(.9,r*.39);
+  ctx.fillStyle="#ff236f";ctx.strokeStyle="#5b103d";ctx.lineWidth=Math.max(.62,r*.36);
   ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.stroke();
-  ctx.fillStyle="#ffe7ed";ctx.beginPath();ctx.arc(x-r*.26,y-r*.26,r*.39,0,2*Math.PI);ctx.fill();
+  ctx.fillStyle="#fff5fa";ctx.beginPath();ctx.arc(x-r*.24,y-r*.24,r*.31,0,2*Math.PI);ctx.fill();
   ctx.restore();
 }
 function auxinStream(ctx,path,time,count,radius,offset=0){
   for(let i=0;i<count;i++){
     const u=(i/count+time+offset)%1;
     const drift=Math.sin(i*21.28+u*4.4);
-    auxinDot(ctx,path(u,drift,i),radius,Math.min(1,u*14,(1-u)*14));
+    auxinDot(ctx,path(u,drift,i),radius,Math.max(.65,Math.min(1,u*26,(1-u)*26)));
   }
 }
 
@@ -291,11 +336,12 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
   key.title="Show or hide auxin movement. Thicker arrows indicate more auxin.";
   const dotsKey=document.createElement("button");
   dotsKey.className="flow-key dot-key";dotsKey.type="button";dotsKey.setAttribute("aria-pressed","true");
-  dotsKey.title="More pink dots indicate higher relative auxin concentration.";
+  dotsKey.title="More dots show higher auxin concentration. Counts are illustrative.";
   let dots=true;
   dotsKey.textContent="● Auxin dots";
   dotsKey.onclick=()=>{dots=!dots;dotsKey.setAttribute("aria-pressed",String(dots));dotsKey.textContent=dots?"● Auxin dots":"Show dots";redraw()};
   host.append(layer,key,dotsKey);
+  const density=dotKey(host);
   let enabled=true;
   key.onclick=()=>{enabled=!enabled;key.setAttribute("aria-pressed",String(enabled));redraw()};
   const ctx=layer.getContext("2d");
@@ -333,7 +379,11 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
         ctx.closePath();ctx.lineWidth=rim?3:1;ctx.fill();ctx.stroke();ctx.restore();
       }
     }
-    const dotSize=Math.max(2.3,Math.min(4.4,height/164));
+    const dotSize=Math.max(1.42,Math.min(2.35,height/292));
+    const standard=labMode==="classic"&&cfg.tipMode==="center"&&cfg.micaMode==="none";
+    const light=cfg.hasCap?0:cfg.lightDirection==="left"?-1:cfg.lightDirection==="right"?1:0;
+    const counts=lightDots(light);
+    density.display(dots&&standard,light);
     const route=(side,amount,growth,shape,extension,offset=0)=>{
       const at=(distance,lateral=side,depth=0)=>{
         const frame=hx(YA-Math.max(distance,0),growth,shape);
@@ -346,11 +396,19 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
         arrow(Array.from({length:11},(_,i)=>at(start+(end-start)*i/10)),amount);
       }
       if(dots){
-        const count=Math.round(4+17*amount);
+        const count=standard?counts[side<0?0:1]:
+          labMode==="splitAgar"?(split.variant==="full"?20:offset<0?5:35):Math.round(32*amount);
         auxinStream(ctx,(u,wave,i)=>{
-          const path=-extension+(4.86+extension)*u;
-          const lane=side+Math.sign(side)*((i%2?.176:-.183)+.068*wave);
-          return project(at(path,lane,.08*Math.cos(i*13)));
+          const sign=Math.sign(side);
+          const lane=side+sign*([-.245,.248,-.135,.14][i%4]+.031*wave);
+          // The first part of each shaded-side path crosses the tip. These
+          // markers are part of the shaded stream, not an extra population.
+          if(standard&&sign===-light&&u<.09){
+            const a=u/.09;
+            return project(at(-extension-.21*(1-a)-.08*Math.sin(a*Math.PI),-.4*sign*(1-a)+lane*a,.04*wave));
+          }
+          const v=standard&&sign===-light?(u-.09)/.91:u;
+          return project(at(-extension+(4.86+extension)*v,lane,.048*Math.cos(i*13)));
         },growth*1.9,count,dotSize,side<0?.035:.081);
       }
     };
@@ -369,7 +427,7 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
           const frame=hx(YA,p,outcome), sign=cfg.lightDirection==="left"?1:-1;
           const top=x=>frame.pos.clone().addScaledVector(frame.right,x*sign).addScaledVector(frame.tangent,.69+rise);
           arrow([top(-.36),top(.36)],.42);
-          if(dots)auxinStream(ctx,(u,w)=>project(top(-.43+u*.86).addScaledVector(frame.tangent,.075*w)),p*4,4,dotSize*.88);
+
         }
       }
       if(dots&&outcome.hasSource&&cfg.micaMode!=="none"){
@@ -389,10 +447,14 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
       label=p<.45?(full?"Lateral movement blocked":"Auxin moves to the shaded side"):"Diffusion from agar";
       if(dots&&p<.45){
         for(const side of [-1,1]){
-          const count=full?9:side===1?13:5;
-          auxinStream(ctx,(u,wave)=>project(new W(side*.48+.13*wave,4.29-1.32*u,.13)),p*3,count,dotSize*.86);
+          const count=full?10:side===1?17:3;
+          auxinStream(ctx,(u,wave,i)=>{
+            const x=side*.48+.065*wave+(i%2?.105:-.105);
+            const cross=!full&&side===1;
+            if(cross&&u<.28)return project(new W(-.4+(x+.4)*u/.28,4.29+.05*wave,.13));
+            return project(new W(x,4.29-1.32*(cross?(u-.28)/.72:u),.13));
+          },p*3,count,dotSize*.94);
         }
-        if(!full)auxinStream(ctx,(u,wave)=>project(new W(u*.86-.43,4.25+.05*wave,.16)),p*4,4,dotSize*.86);
       }
       if((enabled||dots)&&p>=.45){
         const growth=(p-.45)/.55;
@@ -420,7 +482,7 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
     const text=enabled?(["No auxin source","Blocked by mica","Agar removed"].includes(label)?"⊘  ":"↓  ")+label:"Show auxin arrows";
     if(key.textContent!==text)key.textContent=text;
   }
-  return {draw,dispose(){dotsKey.remove();key.remove();layer.remove()}};
+  return {draw,dispose(){density.remove();dotsKey.remove();key.remove();layer.remove()}};
 }
 
 var ee={exports:{}},zx={},ne={exports:{}},RA={};/**
@@ -4612,6 +4674,7 @@ const GrowthLab=(()=>{
     canvas.className="plant-gl";overlay.className="plant-ink";back.className="plant-sky";
     host.append(back,canvas,overlay);
     const ink=overlay.getContext("2d"),sky=back.getContext("2d");
+    const density=dotKey(host);
     function preventPageZoom(e){e.preventDefault()}
     host.addEventListener("wheel",preventPageZoom,{passive:false});
     scene.add(new THREE.Sky(0xfff7e0,0x8799b6,1.68));
@@ -4719,6 +4782,7 @@ const GrowthLab=(()=>{
     function draw(data){
       state=data;
       const {setup,t,view,labels,arrows,dots}=data,exp=experiment(setup),frame=centreline(exp,t);
+      density.display(dots&&!exp.wet&&!exp.horizontal&&!exp.blocked&&exp.id!=="high",exp.id==="cap"?0:exp.light);
       const width=host.clientWidth,height=host.clientHeight;
       if(!width||!height)return;
       if(w!==width||h!==height){
@@ -4743,7 +4807,7 @@ const GrowthLab=(()=>{
       host.removeEventListener("wheel",preventPageZoom);observer.disconnect();
       const resources=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material)});
       resources.forEach(r=>r.dispose());renderer.dispose();renderer.forceContextLoss();
-      canvas.remove();overlay.remove();back.remove();
+      density.remove();canvas.remove();overlay.remove();back.remove();
     }};
   }
 
@@ -4831,24 +4895,26 @@ const GrowthLab=(()=>{
       }
     }
     if(dots&&!exp.wet&&exp.id!=="cut"){
-      const radius=clamp(scale*3.6,1.94,4.2);
+      const radius=clamp(scale*1.95,1.23,2.25);
       if(exp.id==="mica"){
         for(let i=0;i<9;i++)auxinDot(ink,at(5.5+.09*Math.sin(i*4+t*11),.22*Math.cos(i*2.7)),radius);
       }else{
         for(const side of [-1,1]){
-          const n=exp.id==="high"?16:exp.rich?(side===exp.rich?16:5):10;
+          const isShaded=exp.light&&side===exp.rich;
+          const n=exp.id==="high"?35:exp.horizontal?(side===exp.rich?30:10):
+            lightDots(exp.id==="cap"?0:exp.light)[(exp.root?side:-side)>0?1:0];
           const start=exp.id==="agar"?5.93:5.35;
           auxinStream(ink,(u,wave,i)=>{
-            const distance=start-(start-2.01)*u;
-            const x=side*((i%2?.285:.082)+wave*.036);
-            return at(distance,x,.035*Math.cos(i*2.01));
+            const x=side*([.302,.057,.26,.106][i%4]+wave*.018);
+            if(isShaded&&u<.085){
+              const a=u/.085;
+              return at(start+.12*(1-a),-.19*side*(1-a)+x*a,.02*wave);
+            }
+            const v=isShaded?(u-.085)/.915:u;
+            return at(start-(start-2.01)*v,x,.022*Math.cos(i*2.01));
           },t*2.08,n,radius,side<0?.02:.051);
         }
       }
-    }
-    if(dots&&exp.rich&&exp.light&&!exp.blocked){
-      const depth=exp.id==="agar"?5.98:5.45;
-      auxinStream(ink,(u,drift)=>at(depth+drift*.04,(u-.5)*.5*exp.rich),3.35*t,3,clamp(3*scale,1.75,3.7));
     }
     if(!labels)return;
     if(exp.horizontal){
@@ -4944,7 +5010,7 @@ const GrowthLab=(()=>{
         el("output",null,Math.round(t*100)+"%"),
         control(speed+"×",()=>rate(speed===1?2:speed===2?.5:1),{"aria-label":"Change growth speed"})),
       el("div",{className:"growth-note"},
-        el("span",null,onlyWater?"Water gradients are shown without an auxin gradient.":dots?(hasWater?"Pink dots indicate auxin concentration. The moisture model omits auxin.":"More pink dots = higher auxin concentration · Chapter 15 model"):arrows?"Thicker arrows show more auxin in the simplified Chapter 15 model.":"The two models share one growth timeline."),
+        el("span",null,onlyWater?"Water gradients are shown without an auxin gradient.":dots?(hasWater?"Pink dots indicate auxin concentration. The moisture model omits auxin.":"More dots show higher auxin concentration. Counts are illustrative."):arrows?"Thicker arrows show more auxin in the simplified Chapter 15 model.":"The two models share one growth timeline."),
         el("span",null,"Drag either model to rotate both. Growth is illustrative.")));
   }
   function Guided({scene,t}){
