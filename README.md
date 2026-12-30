@@ -41,6 +41,10 @@ In Chapter 16, use **Drugs & Chemicals** to test effects on a neurone. Use **Mus
 
 Choose **EN** for English narration or **繁中** for Traditional Chinese with Cantonese narration. The menu and all three chapters share the preference on GitHub Pages. Open **Voice Guide** and press play or pick a section. Switching language during playback maps the current position to the corresponding cue in the other recording. The recording controls the demonstration. Pausing or seeking holds or changes the scene, and playback speed affects both. Close the guide to return to manual experiments.
 
+For a single experiment, use **Listen** beside **Run from start**. The guide starts at that experiment’s cue with auto-next off. In Chapters 16 and 17, **Normal** starts with impulse arrival and continues through muscle contraction and relaxation. Use the guide’s chapter list to replay the earlier anatomy introduction. Chapter 16 also contains the five Chapter 17 muscle lessons for offline use. Select **Listen to tour** in the root comparison to follow the two models through light, gravity and moisture.
+
+選擇實驗後按「聆聽講解」，即可從相關片段開始播放，預設不會自動跳到下一節。第16及17課的「正常」會從神經脈衝到達突觸小體開始，展示肌肉收縮及舒張。按導覽中的課節標題可從頭聆聽。第15課的「比較導覽」會同步展示兩個模型對光、重力及水分的反應。
+
 In Chapter 15, select the yellow arrow key in the upper left to hide or show auxin flow. The arrows follow the shoot as it bends. Their widths indicate relative movement in the model. Try side lighting, a plain agar block, and a mica barrier.
 
 ## Editing the timing
