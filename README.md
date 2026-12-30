@@ -14,7 +14,9 @@ For offline use, download the repository ZIP, extract it and open `index.html`. 
 
 ## Comparing growth in Chapter 15
 
-[Open 3D Roots & Compare](https://jy916-cloud.github.io/hkdse-biology-3d-labs/roots.html). Choose an organ and condition for **A** and **B**. For example, set the same light direction for a root and a shoot. Drag either specimen to turn both, or focus a specimen and use the arrow keys. Use **Reset view** to face both specimens forwards again.
+[Open 3D Roots & Compare](https://jy916-cloud.github.io/hkdse-biology-3d-labs/roots.html). Select **Experiment A** or **Experiment B** in the control panel, or click the heading above either model. Choose **Root** or **Shoot**, then click a light source or experiment button. **Controls** hides or shows the panel. On phones the panel sits below the models. For example, set the same light direction for a root and a shoot. Drag either specimen to turn both, or focus a specimen and use the arrow keys. Use **Reset view** to face both specimens forwards again.
+
+在控制面板選擇「實驗 A」或「實驗 B」，也可按模型上方的標題。選擇「根」或「莖」，再按光源或實驗按鈕。手機版的控制面板位於模型下方。
 
 - **Classic pair** uses the same 3D shoot renderer as Classic Lab. Choose **Classic setup** in either shoot pane to use the current treatment. **Root view** in Classic Lab uses the same root as the comparison.
 - **Two roots** compares even illumination with one-sided light. Choose either light direction, darkness, a horizontal start, a moisture gradient or high auxin on both sides.
