@@ -19,11 +19,19 @@ a span{color:#386059;letter-spacing:.06em}p{color:#475f64;font-size:15px;margin:
 a strong{display:flex;justify-content:space-between;align-items:center;margin:auto 22px 0;border-top:1px solid #e3ece9;padding:12px 0;color:#086554}b{font-size:24px}
 @media(max-width:840px){main{max-width:500px;padding:22px 0}nav{grid-template-columns:1fr}h1{margin:25px 0}header span{font-size:12px}}
 .compare-entry{flex-direction:row;align-items:center;justify-content:space-between;margin-top:18px;padding:10px 20px;font-weight:650;color:#096354;background:#e0f3ea;gap:12px}
+header{gap:8px;flex-wrap:wrap}
+header div{display:flex;padding:3px;border:1px solid #aaccc4;border-radius:10px}
+button{border:0;border-radius:7px;background:transparent;padding:6px 11px;color:#096354;font-weight:650;cursor:pointer}
+button[aria-pressed=true]{background:#096354;color:white}
+[lang=zh-HK] h1,[lang=zh-HK] h2{letter-spacing:0}
 </style>
 </head>
 <body>
 <main>
-<header><strong>HKDSE BIOLOGY</strong><span>Chapters 15–17</span></header>
+<header><strong>HKDSE BIOLOGY</strong><span>Chapters 15–17</span><div role="group" aria-label="Language · 語言">
+<button type="button" lang="en" aria-pressed="true">EN</button>
+<button type="button" lang="zh-HK" aria-pressed="false">繁中</button>
+</div></header>
 <h1>Interactive 3D labs</h1>
 <nav aria-label="Choose a chapter">
     <a href="SB11.4_Phototropism%20in%20plants_%E6%A4%8D%E7%89%A9%E7%9A%84%E5%90%91%E5%85%89%E5%8F%8D%E6%87%89_%28Auxin-3D-Interactive-Lab%29.html">
@@ -39,7 +47,7 @@ a strong{display:flex;justify-content:space-between;align-items:center;margin:au
       <div><small>CHAPTER 16</small>
       <h2>Synaptic transmission</h2>
       <span lang="zh-Hant">突觸傳遞</span>
-      <p>Fire an impulse and follow neurotransmitters across the gap between two neurones.</p></div>
+      <p>Follow a nerve impulse across a synapse and test how chemicals affect neurones and muscles.</p></div>
       <strong>Open lab <b aria-hidden="true">→</b></strong>
     </a>
     <a href="SB13.6_Muscle%20contraction_%E8%82%8C%E8%82%89%E6%94%B6%E7%B8%AE_%28Ch17-Neuromuscular-Junction-3D-Lab%29.html">
@@ -47,11 +55,42 @@ a strong{display:flex;justify-content:space-between;align-items:center;margin:au
       <div><small>CHAPTER 17</small>
       <h2>Neuromuscular junction</h2>
       <span lang="zh-Hant">神經肌肉接點</span>
-      <p>See how a motor neurone activates a muscle fibre, then test what happens when receptors are blocked.</p></div>
+      <p>Watch a muscle contract and relax, then compare the effects of Chemical X, Chemical Y and botulinum toxin.</p></div>
       <strong>Open lab <b aria-hidden="true">→</b></strong>
     </a>
 </nav>
 <a class="compare-entry" href="roots.html">Compare two conditions in the 3D root lab <b aria-hidden="true">→</b></a>
 </main>
+<script>
+const buttons=document.querySelectorAll('header button');
+const translations=[
+  ['header strong','香港中學文憑試生物科'],['header span','第15至17課'],['h1','3D 互動實驗室'],
+  ['a:nth-child(1) p','比較不同環境下根和莖的生長，或測試瓊脂和雲母片對生長的影響。'],
+  ['a:nth-child(2) p','觀察神經脈衝如何跨越突觸，並測試化學物質對神經元和肌肉的影響。'],
+  ['a:nth-child(3) p','觀察肌肉正常收縮和舒張，再比較化學物質 X、化學物質 Y 及肉毒桿菌毒素的影響。'],
+  ['a strong','進入實驗室 '],['.compare-entry','在 3D 根部實驗室比較兩種條件 ']
+];
+for(const [i,card] of [...document.querySelectorAll('nav a')].entries()){
+  translations.push(['a:nth-child('+(i+1)+') small','第'+(15+i)+'課']);
+}
+const fields=translations.flatMap(([selector,zh])=>Array.from(document.querySelectorAll(selector),el=>[el.firstChild,zh,el.firstChild.nodeValue]));
+function choose(chinese){
+  const code=chinese?'yue':'en';
+  try{localStorage.setItem('hkdse-lab-language',code)}catch{}
+  document.documentElement.lang=chinese?'zh-HK':'en';
+  buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(chinese===(i===1))));
+  document.querySelector('nav').setAttribute('aria-label',chinese?'選擇課題':'Choose a chapter');
+  for(const [node,zh,en] of fields)node.nodeValue=chinese?zh:en;
+  for(const a of document.querySelectorAll('nav a')){
+    const h=a.querySelector('h2'),sub=a.querySelector('span');
+    if((sub.lang==='zh-Hant')===chinese){
+      [h.textContent,sub.textContent]=[sub.textContent,h.textContent];
+      sub.lang=chinese?'en':'zh-Hant';
+    }
+  }
+}
+buttons.forEach((button,i)=>button.onclick=()=>choose(i===1));
+try{if(localStorage.getItem('hkdse-lab-language')==='yue')choose(true)}catch{}
+</script>
 </body>
 </html>

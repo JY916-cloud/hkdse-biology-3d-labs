@@ -16,13 +16,14 @@ For offline use, download the repository ZIP, extract it and open `index.html`. 
 
 [Open 3D Roots & Compare](https://jy916-cloud.github.io/hkdse-biology-3d-labs/roots.html). Choose an organ and condition for **A** and **B**. For example, set the same light direction for a root and a shoot. Drag either specimen to turn both, or focus a specimen and use the arrow keys. Use **Reset view** to face both specimens forwards again.
 
+- **Classic pair** uses the same 3D shoot renderer as Classic Lab. Choose **Classic setup** in either shoot pane to use the current treatment. **Root view** in Classic Lab uses the same root as the comparison.
 - **Two roots** compares even illumination with one-sided light. Choose either light direction, darkness, a horizontal start, a moisture gradient or high auxin on both sides.
 - **Root vs shoot** shows the different growth responses to the same light. Shoot treatments also include a covered tip, a removed tip, agar and a mica barrier.
 - **Gravity** starts both organs horizontally. **Water** reverses the moisture gradient between the two roots.
 - The slider controls the same fraction of the growth demonstration on both sides. **Reset** returns to the beginning. Pause, scrub or replay to follow the dots.
 - **Dots** and **Arrows** can be toggled separately. Denser pink dots indicate more auxin. The arrows show net movement. The cell sizes, bend angles, dot counts and times are illustrative.
 
-In the standard light comparison, 40 dots are divided between two streams. Even light gives 20 on each side. With one-sided light, 5 follow the lit side and 35 follow the shaded side, including dots crossing the tip towards it. Reversing the light swaps the streams. These counts exaggerate the contrast for visibility. They are not measured auxin ratios.
+In the standard light comparison, each plant has 8,000 moving tracers. Even light gives 4,000 on each side. With one-sided light, 1,000 follow the lit side and 7,000 follow the shaded side, including dots crossing the tip towards it. Reversing the light swaps the streams. The counts are illustrative. The nominal particle diameter is 1/100 of the previous diameter. Since individual particles are smaller than a screen pixel, their contributions are combined to show movement and density.
 
 ### How to interpret the model
 
@@ -30,9 +31,15 @@ The one-sided light example follows the supplied Chapter 15 explanation. In this
 
 The gravity example shows differential elongation following [auxin redistribution near the root tip](https://www.nature.com/articles/ncb1316). The moisture example illustrates growth towards water without assigning a lateral auxin gradient, consistent with [research on hydrotropism in the root cortex](https://www.nature.com/articles/nplants201757).
 
+## Chapters 16 and 17
+
+In Chapter 16, use **Drugs & Chemicals** to test effects on a neurone. Use **Muscle** for the four neuromuscular junction experiments also available in Chapter 17. Choose **Normal** and **Run from start** to follow the impulse, exocytosis, diffusion, receptor binding, muscle contraction and relaxation. Compare Chemical X, Chemical Y and botulinum toxin at the same stages.
+
+第16課的「藥物與化學物質」用於測試神經元反應。「肌肉」提供與第17課相同的四種實驗。選擇「正常」和「從頭播放」可觀察肌肉收縮和舒張，再比較化學物質 X、化學物質 Y 和肉毒桿菌毒素的影響。
+
 ## Guided playback
 
-Choose **Voice Guide**, select Cantonese or English, and press play or pick a section. The recording controls the demonstration. Pausing or seeking holds or changes the scene, and playback speed affects both. Close the guide to return to manual experiments.
+Choose **EN** for English narration or **繁中** for Traditional Chinese with Cantonese narration. The menu and all three chapters share the preference on GitHub Pages. Open **Voice Guide** and press play or pick a section. Switching language during playback maps the current position to the corresponding cue in the other recording. The recording controls the demonstration. Pausing or seeking holds or changes the scene, and playback speed affects both. Close the guide to return to manual experiments.
 
 In Chapter 15, select the yellow arrow key in the upper left to hide or show auxin flow. The arrows follow the shoot as it bends. Their widths indicate relative movement in the model. Try side lighting, a plain agar block, and a mica barrier.
 
