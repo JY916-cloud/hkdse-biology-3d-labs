@@ -726,12 +726,14 @@ function createFlux(){
     minX=minY=Infinity;maxX=maxY=-Infinity;
   }
   function point(x,y){
+    // Reject invalid projections at the near plane before calculating bounds.
+    if(count>=limit||!Number.isFinite(x)||!Number.isFinite(y))return;
     x*=ratio;y*=ratio;
     xys[count*2]=x;xys[count*2+1]=y;count++;
     if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
   }
   function stream(path,time,units,offset=0){
-    const n=units*particleMultiplier;
+    const n=Math.min(limit-count,units*particleMultiplier);
     // Sample both edges of the tissue in projected coordinates. All strands
     // follow the same bend, camera, and timeline as the specimen.
     for(let j=0;j<=steps;j++){
@@ -753,7 +755,7 @@ function createFlux(){
   }
   function cloud(units,position){
     const first=count;
-    for(let i=first;i<first+units*particleMultiplier;i++){
+    for(let i=first;i<Math.min(limit,first+units*particleMultiplier);i++){
       const p=position(phase[i],lane[i],i);
       if(p)point(p[0],p[1]);
     }
@@ -789,7 +791,7 @@ function createFlux(){
       if(!d){pixels[b+3]=0;continue}
       const peak=Math.min(1,Math.max(0,(d-1.55)*.32));
       pixels[b]=244+11*peak;pixels[b+1]=0+106*peak;pixels[b+2]=88+60*peak;
-      pixels[b+3]=252*d/(.35+d);
+      pixels[b+3]=205*d/(.42+d);
     }
     surfaceCtx.putImageData(buffer,0,0,0,0,w,h);
     ctx.save();ctx.setTransform(1,0,0,1,0,0);
@@ -857,6 +859,12 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
     const light=cfg.hasCap?0:cfg.lightDirection==="left"?-1:cfg.lightDirection==="right"?1:0;
     const counts=cfg.horizontal?[10,30]:lightDots(light);
     density.display(dots&&standard&&!cfg.horizontal,light);
+    // Follow the same rounded tip profile used by the tissue mesh. The
+    // inset keeps the subpixel filter within the visible cell walls.
+    const tipWidth=h=>.86*(oN-.08)*Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,h)/(Qt-.05),1.92)));
+    const tipShift=cfg.tipMode==="left"?-.46:cfg.tipMode==="right"?.46:0;
+    const agarHeight=cfg.hasAgar?.56:0;
+    const classic=labMode==="classic";
     const route=(side,amount,growth,shape,extension,offset=0)=>{
       const at=(distance,lateral=side,depth=0)=>{
         const frame=hx(YA-Math.max(distance,0),growth,shape);
@@ -871,17 +879,29 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
       if(dots){
         const count=standard?counts[side<0?0:1]:
           labMode==="splitAgar"?(split.variant==="full"?20:offset<0?5:35):Math.round(32*amount);
+        const sign=Math.sign(side),cross=standard&&sign===-light;
+        // Limit both sampled edges in tissue coordinates before projecting.
+        // A cutaway removes the +x,+z quadrant. Put its stream behind the cut.
+        function inside(distance,lateral,z){
+          const inTip=classic&&-distance>agarHeight;
+          const half=inTip?tipWidth(-distance-agarHeight):.86*(oN-.08);
+          const centre=inTip?tipShift:0;
+          const lo=Math.max(-.64,centre-half),hi=Math.min(.64,centre+half);
+          const x=Math.min(hi,Math.max(lo,lateral));
+          if(classic&&cfg.cutaway&&x>-.05)z-=.135;
+          return project(at(distance,x,z));
+        }
+        const start=classic&&cfg.hasCap?.32-agarHeight:-extension;
         flux.stream((u,wave)=>{
-          const sign=Math.sign(side);
-          const lane=side+sign*.315*wave;
+          const lane=sign*(.345+.254*wave);
           // The first part of each shaded-side path crosses the tip. These
           // markers are part of the shaded stream, not an extra population.
-          if(standard&&sign===-light&&u<.09){
+          if(cross&&u<.09){
             const a=u/.09;
-            return project(at(-extension-.21*(1-a)-.08*Math.sin(a*Math.PI),-.4*sign*(1-a)+lane*a,.04*wave));
+            return inside(start-.21*(1-a)-.06*Math.sin(a*Math.PI),-.36*sign*(1-a)+lane*a,.035*wave);
           }
-          const v=standard&&sign===-light?(u-.09)/.91:u;
-          return project(at(-extension+(4.86+extension)*v,lane,.035*wave));
+          const v=cross?(u-.09)/.91:u;
+          return inside(start+(4.86-start)*v,lane,.035*wave);
         },growth*1.9,count,side<0?.035:.081);
       }
     };
@@ -903,14 +923,15 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
 
         }
       }
-      if(dots&&outcome.hasSource&&cfg.micaMode!=="none"){
+      if(dots&&outcome.hasSource&&!cfg.hasCap&&cfg.micaMode!=="none"){
         // Trapped auxin stays on the tip side of the impermeable plate.
         const frame=hx(YA,p,outcome);
         for(const side of [-1,1]){
           if(cfg.micaMode!=="full"&&cfg.micaMode!==(side<0?"left":"right"))continue;
           flux.cloud(7,(u,w,i)=>{
-            const top=frame.pos.clone().addScaledVector(frame.right,side*(.32+.26*w));
-            top.addScaledVector(frame.tangent,.13+.42*u+.035*Math.sin(p*17+i));
+            const localY=.13+.38*u+.025*Math.sin(p*17+i);
+            const top=frame.pos.clone().addScaledVector(frame.right,tipShift+side*tipWidth(localY)*(.52+.38*w));
+            top.addScaledVector(frame.tangent,agarHeight+(cfg.micaMode==="full"?.032:0)+localY);
             return project(top);
           });
         }
@@ -922,10 +943,13 @@ function mountAuxinFlow(host,camera,model,redraw,splitModel){
         for(const side of [-1,1]){
           const count=full?10:side===1?17:3;
           flux.stream((u,wave)=>{
-            const x=side*.48+.26*wave;
+            // The collection tip starts at 2.75 + 0.56. Cross only above
+            // the partial partition (top 3.83), then enter the matching agar.
             const cross=!full&&side===1;
-            if(cross&&u<.28)return project(new W(-.4+(x+.4)*u/.28,4.29+.05*wave,.13));
-            return project(new W(x,4.29-1.32*(cross?(u-.28)/.72:u),.13));
+            const y=4.03-1.06*(cross?Math.max(0,(u-.28)/.72):u);
+            const x=side*tipWidth(y-3.31)*(.59+.33*wave);
+            const lateral=cross&&u<.28?-.28+(x+.28)*u/.28:x;
+            return project(new W(lateral,y,.05));
           },p*3,count);
         }
       }
@@ -5449,7 +5473,7 @@ const GrowthLab=(()=>{
       prior=id;lastT=t;
       renderer.render(scene,cam);
       const project=p=>{const v=p.clone().project(cam);return [(1+v.x)*w/2,(1-v.y)*h/2]};
-      decorate({sky,ink,flux,exp,project,frame,labels,arrows,dots,w,h,t,size});
+      decorate({sky,ink,flux,exp,project,frame,labels,arrows,dots,w,h,t,size,radius});
     }
     const observer=new ResizeObserver(()=>{if(state)draw(state)});observer.observe(host);
     return {draw,dispose(){
@@ -5460,7 +5484,7 @@ const GrowthLab=(()=>{
     }};
   }
 
-  function decorate({sky,ink,flux,exp,project,frame,labels,arrows,dots,w,h,t,size}){
+  function decorate({sky,ink,flux,exp,project,frame,labels,arrows,dots,w,h,t,size,radius}){
     const compact=w<330,scale=clamp(h/size/48,.62,1.2);
     const at=(d,x=0,z=0)=>project(frame(d,x,z).p);
     sky.clearRect(0,0,w,h);ink.clearRect(0,0,w,h);
@@ -5550,13 +5574,15 @@ const GrowthLab=(()=>{
         const isShaded=exp.light&&side===exp.rich;
         const n=exp.id==="high"?35:exp.horizontal?(side===exp.rich?30:10):lightDots(exp.light)[side>0?1:0];
         flux.stream((u,wave)=>{
-          const x=side*(.18+wave*.16);
-          if(isShaded&&u<.085){
-            const a=u/.085;
-            return at(5.35+.12*(1-a),-.19*side*(1-a)+x*a,.02*wave);
-          }
-          const v=isShaded?(u-.085)/.915:u;
-          return at(5.35-3.34*v,x,.022*wave);
+          const v=isShaded?Math.max(0,(u-.085)/.915):u;
+          const a=isShaded?Math.min(1,u/.085):1;
+          const d=5.35-3.34*v+.12*(1-a);
+          // Use the root's own taper and its ellipsoidal cap, with room
+          // for a device pixel on the smallest comparison viewport.
+          const tissue=d<=5.32?radius(d):.346*Math.sqrt(Math.max(0,1-((d-5.375)/.372)**2));
+          const half=tissue-Math.min(.105,Math.max(.04,size/h*1.25));
+          const x=side*half*((.54+wave*.42)*a-.56*(1-a));
+          return at(d,x,.018*wave);
         },t*2.08,n,side<0?.02:.051);
       }
     }

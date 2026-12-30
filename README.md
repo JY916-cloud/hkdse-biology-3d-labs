@@ -37,6 +37,14 @@ In Chapter 16, use **Drugs & Chemicals** to test effects on a neurone. Use **Mus
 
 第16課的「藥物與化學物質」用於測試神經元反應。「肌肉」提供與第17課相同的四種實驗。選擇「正常」和「從頭播放」可觀察肌肉收縮和舒張，再比較化學物質 X、化學物質 Y 和肉毒桿菌毒素的影響。
 
+In Chapter 16, choose **Voice Guide** and **3. ATP & synaptic vesicles**. The four buttons jump to ATP production, low ATP, the mitochondrion (S) and the synaptic vesicles (T). The original handout calls the micrograph Photo Q. The guide and the built-in notes include a labelled schematic so you can identify the structures without the handout.
+
+第16課的「語音導覽」第3節「線粒體、ATP 與突觸小泡」設有四個按鈕，可直接跳至 ATP 供應、ATP 不足、辨認 S（線粒體）及辨認 T（突觸小泡）。導覽和內置筆記附有結構示意圖，方便沒有照片 Q 的同學學習。
+
+**What are X and Y?** The letters stand for two mechanisms in the muscle model. Many substances can act in these ways. [Neostigmine](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cc2bfa1-c968-4d01-8162-2ef188974164) illustrates X by inhibiting acetylcholinesterase. [d-Tubocurarine](https://pubmed.ncbi.nlm.nih.gov/2549893/) illustrates Y by blocking nicotinic acetylcholine receptors on muscle. The animations show simplified outcomes. The original recordings use X and Y, with the examples identified in the captions.
+
+**X 和 Y 是甚麼？** 這兩個代號代表兩種作用機制。X 的例子是新斯的明，它會抑制乙酰膽鹼酯酶。Y 的例子是筒箭毒鹼，它會阻塞肌纖維上的煙鹼型乙酰膽鹼受體。動畫簡化了兩者的作用。原有錄音沿用 X 和 Y，字幕則列出實例。
+
 ## Guided playback
 
 Choose **EN** for English narration or **繁中** for Traditional Chinese with Cantonese narration. The menu and all three chapters share the preference on GitHub Pages. Open **Voice Guide** and press play or pick a section. Switching language during playback maps the current position to the corresponding cue in the other recording. The recording controls the demonstration. Pausing or seeking holds or changes the scene, and playback speed affects both. Close the guide to return to manual experiments.
